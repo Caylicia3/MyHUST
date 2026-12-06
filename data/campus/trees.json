@@ -1,0 +1,15 @@
+{
+  "_warning": "占位数据。树的规则生成逻辑由 A 实现；B 只写规则，不要手工摆几千棵。",
+  "rules": [
+    { "along": "r001", "spacing": 12, "offset": 5, "kind": "round" },
+    { "along": "r002", "spacing": 14, "offset": 5.5, "kind": "tall" },
+    { "along": "r005", "spacing": 12, "offset": 5, "kind": "round" },
+    { "in": "g001", "density": 0.012, "kind": "mix" },
+    { "in": "g002", "density": 0.004, "kind": "round" }
+  ],
+  "trees": [
+    { "x": 0, "z": -100, "kind": "conifer", "scale": 1.3 },
+    { "x": 20, "z": -100, "kind": "conifer", "scale": 1.1 },
+    { "x": -20, "z": -100, "kind": "conifer", "scale": 1.2 }
+  ]
+}

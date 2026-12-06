@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "_note": "示例记录，仅供 C 对照字段。真实数据存在浏览器里（localStorage 存元数据，IndexedDB 存照片），不要提交这个文件到线上数据。",
+  "items": [
+    {
+      "id": "m_1730000000000_ab12",
+      "target": { "type": "building", "id": "b001" },
+      "title": "在这里背了一整个夏天的书",
+      "text": "四楼靠窗那个位置，空调特别足。",
+      "photos": [
+        { "id": "p_1730000000001", "name": "IMG_001.jpg", "w": 1600, "h": 1200, "key": "p_1730000000001" }
+      ],
+      "date": "2024-06-21",
+      "mood": "怀念",
+      "tags": ["图书馆", "夏天"],
+      "visibility": "private",
+      "createdAt": "2026-12-08T10:00:00+08:00"
+    },
+    {
+      "id": "m_1730000000000_cd34",
+      "target": { "type": "point", "x": 12.5, "z": -40.2 },
+      "title": "湖边的长椅",
+      "text": "",
+      "photos": [],
+      "date": "2025-10-03",
+      "mood": "",
+      "tags": [],
+      "visibility": "private",
+      "createdAt": "2026-12-09T15:30:00+08:00"
+    }
+  ]
+}

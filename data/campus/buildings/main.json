@@ -1,0 +1,160 @@
+{
+  "area": "main",
+  "_warning": "占位数据：楼名是真实校内地名，但所有坐标、轮廓、层数都是随手编的，仅用于让 A 调试渲染、让 C 调试界面。B 开工后整份替换。",
+  "buildings": [
+    {
+      "id": "b001",
+      "name": "图书馆",
+      "category": "library",
+      "alias": ["主图"],
+      "footprint": [[-40, -30], [40, -30], [40, 30], [-40, 30]],
+      "levels": 5,
+      "height": null,
+      "roof": "flat",
+      "note": "占位"
+    },
+    {
+      "id": "b002",
+      "name": "南一楼",
+      "category": "teaching",
+      "alias": [],
+      "footprint": [[-90, -20], [-10, -20], [-10, 20], [-90, 20]],
+      "levels": 6,
+      "height": null,
+      "roof": "flat",
+      "note": "占位"
+    },
+    {
+      "id": "b003",
+      "name": "东九楼",
+      "category": "teaching",
+      "alias": [],
+      "footprint": [[60, -60], [120, -60], [120, -20], [90, -20], [90, 20], [60, 20]],
+      "levels": 5,
+      "height": null,
+      "roof": "flat",
+      "note": "占位，L 形用于测试凹多边形"
+    },
+    {
+      "id": "b004",
+      "name": "西十二楼",
+      "category": "teaching",
+      "alias": [],
+      "footprint": [[-260, -80], [-180, -80], [-180, -40], [-260, -40]],
+      "levels": 5,
+      "height": null,
+      "roof": "flat",
+      "note": "占位"
+    },
+    {
+      "id": "b005",
+      "name": "沁苑",
+      "category": "dorm",
+      "alias": [],
+      "footprint": [[-300, 120], [-220, 120], [-220, 150], [-300, 150]],
+      "levels": 6,
+      "height": null,
+      "roof": "gable",
+      "note": "占位"
+    },
+    {
+      "id": "b006",
+      "name": "韵苑",
+      "category": "dorm",
+      "alias": [],
+      "footprint": [[180, 140], [260, 140], [260, 170], [180, 170]],
+      "levels": 6,
+      "height": null,
+      "roof": "gable",
+      "note": "占位"
+    },
+    {
+      "id": "b007",
+      "name": "紫菘",
+      "category": "dorm",
+      "alias": [],
+      "footprint": [[-320, -200], [-240, -200], [-240, -170], [-320, -170]],
+      "levels": 6,
+      "height": null,
+      "roof": "hip",
+      "note": "占位"
+    },
+    {
+      "id": "b008",
+      "name": "光谷体育馆",
+      "category": "sports",
+      "alias": [],
+      "footprint": [[320, -160], [420, -160], [420, -80], [320, -80]],
+      "levels": 2,
+      "height": 24,
+      "roof": "shed",
+      "note": "占位，体育场馆直接给 height"
+    },
+    {
+      "id": "b009",
+      "name": "游泳馆",
+      "category": "sports",
+      "alias": [],
+      "footprint": [[320, -40], [380, -40], [380, 20], [320, 20]],
+      "levels": 1,
+      "height": 14,
+      "roof": "gable",
+      "note": "占位"
+    },
+    {
+      "id": "b010",
+      "name": "南大门",
+      "category": "gate",
+      "alias": ["正门"],
+      "footprint": [[-30, 380], [30, 380], [30, 392], [-30, 392]],
+      "levels": 1,
+      "height": 9,
+      "roof": "flat",
+      "note": "占位"
+    },
+    {
+      "id": "b011",
+      "name": "校史馆",
+      "category": "admin",
+      "alias": [],
+      "footprint": [[-140, 200], [-90, 200], [-90, 250], [-140, 250]],
+      "levels": 3,
+      "height": null,
+      "roof": "hip",
+      "note": "占位"
+    },
+    {
+      "id": "b012",
+      "name": "醉晚亭",
+      "category": "scenery",
+      "alias": [],
+      "footprint": [[-12, -140], [12, -140], [12, -116], [-12, -116]],
+      "levels": 1,
+      "height": 6,
+      "roof": "hip",
+      "note": "占位"
+    },
+    {
+      "id": "b013",
+      "name": "东校区教学楼",
+      "category": "teaching",
+      "alias": [],
+      "footprint": [[620, -100], [700, -100], [700, -40], [620, -40]],
+      "levels": 5,
+      "height": null,
+      "roof": "flat",
+      "note": "占位"
+    },
+    {
+      "id": "b014",
+      "name": "东校区宿舍",
+      "category": "dorm",
+      "alias": [],
+      "footprint": [[620, 60], [720, 60], [720, 90], [620, 90]],
+      "levels": 6,
+      "height": null,
+      "roof": "gable",
+      "note": "占位"
+    }
+  ]
+}

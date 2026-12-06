@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "origin": {
+    "lat": 0,
+    "lng": 0,
+    "note": "占位值，必须由 B 核实后替换为主校区中心的 GCJ-02 坐标。此字段只用于数据生产阶段，业务代码不读它。"
+  },
+  "bounds": {
+    "minX": -1100,
+    "maxX": 1100,
+    "minZ": -800,
+    "maxZ": 800
+  },
+  "categories": {
+    "teaching": "教学",
+    "library": "图书馆",
+    "dorm": "宿舍",
+    "canteen": "食堂",
+    "sports": "运动",
+    "lab": "实验",
+    "admin": "行政",
+    "gate": "校门",
+    "scenery": "景观",
+    "medical": "医疗",
+    "other": "其他"
+  },
+  "roofs": ["flat", "gable", "hip", "shed"],
+  "roadKinds": ["main", "sub", "walk"],
+  "greenKinds": ["park", "lawn", "field", "plaza"],
+  "treeKinds": ["round", "tall", "conifer", "mix"],
+  "floorHeights": {
+    "teaching": 3.6,
+    "library": 3.6,
+    "lab": 3.6,
+    "admin": 3.6,
+    "dorm": 3.0,
+    "canteen": 3.0,
+    "default": 3.3
+  }
+}
