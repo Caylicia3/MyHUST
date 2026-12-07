@@ -4,16 +4,13 @@
  * 画风相关的全部颜色、光照、季节参数集中在这里。
  * 目的：A 反复调色只改这一个文件；C 的界面配色从这里取值，两边不会打架。
  *
- * 色板目标（参考图三）：低多边形 + 奶油白墙面 + 灰蓝屋顶 + 黄绿树冠 + 白雾化边。
+ * 色板目标（参考图三）：低多边形 + 奶油白墙面 + 灰蓝屋顶 + 黄绿树冠，画面清晰不雾化。
  * 颜色一律写成 0xRRGGBB 数字，Three.js 直接吃。
  */
 
 export const PALETTE = {
-  // 环境
+  // 环境（不用雾效：远处建筑也保持清晰，世界边缘由背景色直接收边）
   background: 0xf4f3ef,
-  fog: 0xf4f3ef,
-  fogNear: 1100,
-  fogFar: 3200,
 
   // 地面与铺装：路比地面浅一号，读起来像「白色小路」
   ground: 0xe9e6dd,
@@ -91,7 +88,6 @@ export const SEASONS = {
   summer: {
     label: '夏',
     background: 0xf4f3ef,
-    fog: 0xf4f3ef,
     hemiSky: 0xffffff,
     hemiGround: 0xe8e2d6,
     hemiIntensity: 1.05,
@@ -105,7 +101,6 @@ export const SEASONS = {
   autumn: {
     label: '秋',
     background: 0xf6f1e8,
-    fog: 0xf6f1e8,
     hemiSky: 0xfff6ea,
     hemiGround: 0xe6dcc9,
     hemiIntensity: 1.0,
@@ -119,7 +114,6 @@ export const SEASONS = {
   dusk: {
     label: '黄昏',
     background: 0xece3e6,
-    fog: 0xe9dcdc,
     hemiSky: 0xffe7d6,
     hemiGround: 0xcbb6ae,
     hemiIntensity: 0.85,
@@ -133,7 +127,6 @@ export const SEASONS = {
   night: {
     label: '夜',
     background: 0x30384a,
-    fog: 0x2d3444,
     hemiSky: 0x6b7ea0,
     hemiGround: 0x2b3038,
     hemiIntensity: 0.55,

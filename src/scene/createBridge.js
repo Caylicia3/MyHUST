@@ -70,8 +70,8 @@ export function createBridge({ container, campus }) {
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
+  // 不用雾效：世界尽头用背景色直接收边，保证远处建筑也清晰可见。
   scene.background = new THREE.Color(PALETTE.background);
-  scene.fog = new THREE.Fog(PALETTE.fog, PALETTE.fogNear, PALETTE.fogFar);
 
   const camera = new THREE.PerspectiveCamera(32, 1, 5, 6000);
 
@@ -539,7 +539,6 @@ export function createBridge({ container, campus }) {
       }
       state.season = name;
       scene.background.setHex(config.background);
-      scene.fog.color.setHex(config.fog);
       hemi.color.setHex(config.hemiSky);
       hemi.groundColor.setHex(config.hemiGround);
       hemi.intensity = config.hemiIntensity;
