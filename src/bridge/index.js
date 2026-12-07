@@ -113,16 +113,12 @@ export function createNoopBridge() {
 }
 
 /**
- * 真实实现，由 A 完成。
+ * 真实实现，由 A 完成（代码在 src/scene/createBridge.js，这里只做转出）。
  *
  * @param {object} options
  * @param {HTMLElement} options.container 场景挂载的 DOM 容器（必须有明确高度）
  * @param {object} options.campus          合并后的校园数据（见 CONTRACT.md 第 3 节）
  * @returns {ReturnType<typeof createNoopBridge>}
  */
-export function createBridge(options) {
-  throw new Error(
-    '[bridge] createBridge 尚未实现（A 负责）。在 A 完成前，请使用 createNoopBridge()。' +
-      ` 收到的参数: ${Object.keys(options || {}).join(', ')}`,
-  );
-}
+export { createBridge } from '../scene/createBridge.js';
+

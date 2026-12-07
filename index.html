@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>华中科技大学 · 3D 校园</title>
+  </head>
+  <body>
+    <div id="scene"></div>
+    <div id="boot">正在搭建校园…</div>
+    <script>
+      /* 直接双击 index.html（file://）打开时，浏览器会拦截 ES 模块和 JSON 导入，
+         页面会一直停在「正在搭建校园…」。这里提前给一句人话提示。 */
+      if (location.protocol === 'file:') {
+        document.getElementById('boot').innerHTML =
+          '<div style="max-width:520px;text-align:left;line-height:1.9;color:#444441">' +
+          '<div style="font-size:15px;font-weight:500;margin-bottom:10px;color:#2c2c2a">不能用双击打开这个文件</div>' +
+          '浏览器出于安全限制，直接打开本地 HTML 会加载不出 3D 场景。<br>' +
+          '请在项目文件夹里打开终端，执行：<br>' +
+          '<code style="display:inline-block;margin:8px 0;padding:6px 10px;background:#f1efe8;border-radius:6px;font-size:13px">npm install</code><br>' +
+          '<code style="display:inline-block;padding:6px 10px;background:#f1efe8;border-radius:6px;font-size:13px">npm run dev</code><br>' +
+          '然后浏览器访问 <b>http://127.0.0.1:5173</b>' +
+          '</div>';
+        document.getElementById('boot').style.fontSize = '13px';
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
