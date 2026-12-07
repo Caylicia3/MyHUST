@@ -1,15 +1,15 @@
 {
   "version": 1,
   "origin": {
-    "lat": 0,
-    "lng": 0,
-    "note": "占位值，必须由 B 核实后替换为主校区中心的 GCJ-02 坐标。此字段只用于数据生产阶段，业务代码不读它。"
+    "lat": 30.512,
+    "lng": 114.416,
+    "note": "校园几何中心，由腾讯地图 POI 反推（GCJ-02）。仅数据生产阶段使用，业务代码不读。"
   },
   "bounds": {
-    "minX": -1100,
-    "maxX": 1100,
-    "minZ": -800,
-    "maxZ": 800
+    "minX": -1550,
+    "maxX": 1950,
+    "minZ": -1350,
+    "maxZ": 620
   },
   "categories": {
     "teaching": "教学",
@@ -24,10 +24,29 @@
     "medical": "医疗",
     "other": "其他"
   },
-  "roofs": ["flat", "gable", "hip", "shed"],
-  "roadKinds": ["main", "sub", "walk"],
-  "greenKinds": ["park", "lawn", "field", "plaza"],
-  "treeKinds": ["round", "tall", "conifer", "mix"],
+  "roofs": [
+    "flat",
+    "gable",
+    "hip",
+    "shed"
+  ],
+  "roadKinds": [
+    "main",
+    "sub",
+    "walk"
+  ],
+  "greenKinds": [
+    "park",
+    "lawn",
+    "field",
+    "plaza"
+  ],
+  "treeKinds": [
+    "round",
+    "tall",
+    "conifer",
+    "mix"
+  ],
   "floorHeights": {
     "teaching": 3.6,
     "library": 3.6,
@@ -36,5 +55,6 @@
     "dorm": 3.0,
     "canteen": 3.0,
     "default": 3.3
-  }
+  },
+  "_source": "腾讯地图 POI 经纬度 + 学校官方迎新地图方位描述；每栋楼 note 标注精确/估算"
 }
