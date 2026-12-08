@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>smoke</title>
+    <style>
+      html, body { margin: 0; height: 100%; font-family: serif; }
+      .layout { display: grid; grid-template-columns: 1fr 1fr; height: 60vh; }
+      #map { border-right: 1px solid #ccc; overflow: hidden; }
+      #browse, #out { padding: 10px; overflow: auto; }
+      #out { white-space: pre-wrap; font-family: monospace; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <div id="map"></div>
+      <div id="browse"></div>
+    </div>
+    <pre id="out"></pre>
+    <div id="modal"></div>
+    <script>
+      function report(message) {
+        const out = document.querySelector('#out');
+        out.textContent += (out.textContent ? '\n' : '') + message;
+        document.title = 'SMOKE_FAIL ' + message;
+      }
+      setTimeout(() => { if (!document.title.startsWith('SMOKE_')) { report('timeout: ' + (document.querySelector('#out').textContent || '(empty)')); } }, 12000);
+      window.addEventListener('error', (event) => report('window.error: ' + event.message + ' @ ' + event.filename + ':' + event.lineno));
+      window.addEventListener('unhandledrejection', (event) =>
+        report('unhandledrejection: ' + (event.reason?.stack ?? event.reason)),
+      );
+    </script>
+    <script type="module" src="./smoke.js"></script>
+  </body>
+</html>
+

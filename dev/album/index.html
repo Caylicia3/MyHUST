@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B 模块独立开发页 · 平面地图相册</title>
+    <style>
+      :root {
+        --paper: #f4ecdc;
+        --ink: #2c2a26;
+        --line: #d9cdb6;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: radial-gradient(circle at 20% 0%, #fbf5e7, var(--paper) 60%);
+        color: var(--ink);
+        font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      }
+      header.top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 20px 28px 10px;
+        flex-wrap: wrap;
+      }
+      h1 { margin: 0; font-size: 24px; letter-spacing: 0.06em; }
+      .sub { color: #7a7365; font-size: 13px; }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.15fr);
+        gap: 20px;
+        padding: 12px 28px 32px;
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .layout { grid-template-columns: 1fr; }
+      }
+      #map {
+        height: min(72vh, 720px);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fffdf7;
+        box-shadow: 0 16px 40px rgba(50, 40, 20, 0.1);
+      }
+      #browse {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        background: rgba(255, 253, 247, 0.9);
+        min-height: 240px;
+      }
+      .tip {
+        margin: 10px 28px 0;
+        font-size: 13px;
+        color: #7a7365;
+      }
+      .tip kbd {
+        border: 1px solid var(--line);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        padding: 1px 6px;
+        font-size: 12px;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>平面地图相册 · B 模块独立开发页</h1>
+        <p class="sub">替身地图只实现拖拽/滚轮缩放/tap，用于在没有 A、C 的情况下跑通相册全流程。</p>
+      </div>
+      <button id="reset" type="button">清空本地数据</button>
+    </header>
+    <p class="tip">
+      操作：拖动地图、滚轮缩放；<kbd>单击</kbd>建筑或空地开始记录；<kbd>双击</kbd>模拟「展开」（替身地图只发事件）。
+    </p>
+    <main class="layout">
+      <div id="map"></div>
+      <div id="browse"></div>
+    </main>
+    <div id="modal"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
