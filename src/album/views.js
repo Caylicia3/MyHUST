@@ -44,7 +44,7 @@ export function locationBody({ albums, coverFor, onOpenAlbum }) {
 export class AlbumEditor {
   /**
    * @param {{
-   *   state: {title: string, text: string, media: any[], coverMediaId: string|null},
+   *   state: {title: string, text: string, author: string, media: any[], coverMediaId: string|null},
    *   callbacks: {
    *     onAddImages: () => void,
    *     onAddAudio: () => void,
@@ -59,6 +59,16 @@ export class AlbumEditor {
     this.state = state;
     this.callbacks = callbacks;
 
+    this.authorInput = h('input', {
+      class: 'mh-input',
+      type: 'text',
+      maxlength: '24',
+      placeholder: '署名（可以不填）',
+      value: state.author ?? '',
+      oninput: () => {
+        state.author = this.authorInput.value;
+      },
+    });
     this.titleInput = h('input', {
       class: 'mh-input',
       type: 'text',
@@ -89,6 +99,7 @@ export class AlbumEditor {
       'div',
       {},
       h('div', { class: 'mh-field' }, h('label', { text: '标题' }), this.titleInput),
+      h('div', { class: 'mh-field' }, h('label', { text: '署名' }), this.authorInput),
       h(
         'div',
         { class: 'mh-field' },
@@ -171,26 +182,43 @@ export class AlbumEditor {
   }
 
   read() {
-    return { title: this.titleInput.value.trim(), text: this.textArea.value };
+    return {
+      title: this.titleInput.value.trim(),
+      author: this.authorInput.value.trim(),
+      text: this.textArea.value,
+    };
   }
 }
 
 /** 查看相册。 */
-export function viewerBody({ album, media, coverUrl, onOpenImage }) {
+export function viewerBody({ album, media, coverUrl, locationTitle, chips = [], onOpenImage, onOpenCover }) {
   const images = media.filter((item) => item.kind === 'image');
   const audios = media.filter((item) => item.kind === 'audio');
   const text = album.content?.payload?.text ?? '';
+  const author = album.content?.payload?.author ?? '';
+  const date = fmtDate(album.updatedAt || album.createdAt);
 
   return h(
     'div',
     {},
-    h('img', { class: 'mh-viewer-cover', src: coverUrl, alt: '' }),
-    h('h3', { class: 'mh-viewer-title', text: album.title || '未命名相册' }),
-    h('p', {
-      class: 'mh-viewer-meta',
-      text: `${album.content?.payload?.mapName ? album.content.payload.mapName + ' · ' : ''}${fmtDate(album.updatedAt || album.createdAt)} · ${media.length} 项内容`,
+    h('p', { class: 'mh-eyebrow', text: `拾光 · ${locationTitle || '地图'}` }),
+    chips.length
+      ? h('div', { class: 'mh-chips' }, ...chips.map((label) => h('span', { class: 'mh-chip', text: label })))
+      : null,
+    h('img', {
+      class: 'mh-viewer-cover' + (onOpenCover ? ' mh-zoomable' : ''),
+      src: coverUrl,
+      alt: '',
+      onclick: onOpenCover ?? null,
     }),
-    text ? h('p', { class: 'mh-viewer-text', text }) : null,
+    text
+      ? h(
+          'div',
+          { class: 'mh-entry' },
+          h('p', { class: 'mh-entry-head', text: `${author ? '@' + author + ' · ' : ''}${date}` }),
+          h('p', { class: 'mh-viewer-text', text }),
+        )
+      : h('p', { class: 'mh-viewer-meta', text: date }),
     images.length
       ? h(
           'div',
@@ -234,6 +262,7 @@ export function lightboxBody({ url, alt }) {
     'div',
     { style: 'display:grid;place-items:center;' },
     h('img', {
+      class: 'mh-lightbox-img',
       src: url,
       alt,
       style: 'max-width:100%;max-height:70vh;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);',

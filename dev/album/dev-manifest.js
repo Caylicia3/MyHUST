@@ -1,31 +1,35 @@
 /** 开发用 manifest：一张示意图 + 四个地标，全部内联，离线可跑。 */
 
-export const MAP_WIDTH = 1000;
-export const MAP_HEIGHT = 1400;
+export const MAP_WIDTH = 1400;
+export const MAP_HEIGHT = 900;
 
 const mapSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${MAP_WIDTH}" height="${MAP_HEIGHT}" viewBox="0 0 ${MAP_WIDTH} ${MAP_HEIGHT}">
-  <rect width="${MAP_WIDTH}" height="${MAP_HEIGHT}" fill="#efe7d6"/>
-  <g fill="#e3d7c0">
-    <rect x="0" y="120" width="${MAP_WIDTH}" height="60"/>
-    <rect x="0" y="640" width="${MAP_WIDTH}" height="48"/>
-    <rect x="0" y="1120" width="${MAP_WIDTH}" height="54"/>
-    <rect x="180" y="0" width="56" height="${MAP_HEIGHT}"/>
-    <rect x="760" y="0" width="62" height="${MAP_HEIGHT}"/>
+  <rect width="${MAP_WIDTH}" height="${MAP_HEIGHT}" fill="#f6efe0"/>
+  <g fill="#ece2cc">
+    <rect x="0" y="470" width="${MAP_WIDTH}" height="42"/>
+    <rect x="0" y="812" width="${MAP_WIDTH}" height="36"/>
+    <rect x="560" y="0" width="40" height="${MAP_HEIGHT}"/>
+    <rect x="1130" y="0" width="34" height="${MAP_HEIGHT}"/>
+    <rect x="220" y="0" width="26" height="${MAP_HEIGHT}" opacity="0.55"/>
   </g>
-  <g fill="#cfdcc4" stroke="#b6c7a8">
-    <rect x="300" y="220" width="360" height="300"/>
-    <rect x="360" y="760" width="280" height="260"/>
-    <rect x="120" y="1200" width="300" height="160"/>
+  <g fill="#dbe3cd" stroke="#c2cea9" stroke-width="1.5">
+    <rect x="300" y="180" width="400" height="250" rx="6"/>
+    <rect x="640" y="520" width="330" height="230" rx="6"/>
+    <rect x="90" y="640" width="280" height="150" rx="6"/>
   </g>
-  <g fill="#b9cfe0" stroke="#9db8cc">
-    <ellipse cx="620" cy="1200" rx="190" ry="110"/>
+  <g fill="#d2dedf" stroke="#b3c5c8" stroke-width="1.5">
+    <ellipse cx="1050" cy="650" rx="210" ry="115"/>
   </g>
-  <g font-family="serif" font-size="26" fill="#8a7a5e" text-anchor="middle">
-    <text x="480" y="300">图书馆</text>
-    <text x="500" y="820">梧桐语林</text>
-    <text x="270" y="1230">青年园</text>
-    <text x="620" y="1240" font-size="22">眼镜湖</text>
-    <text x="500" y="700" font-size="30" fill="#6b5a3e">华中科技大学 · 示意</text>
+  <g fill="#e6ead8" stroke="#cbd4b8" stroke-width="1.5" opacity="0.9">
+    <rect x="760" y="120" width="180" height="140" rx="6"/>
+    <rect x="420" y="720" width="150" height="70" rx="6"/>
+  </g>
+  <g font-family="serif" font-size="22" fill="#93826a" text-anchor="middle" letter-spacing="3">
+    <text x="500" y="318">图书馆</text>
+    <text x="805" y="648">梧桐语林</text>
+    <text x="230" y="726">青年园</text>
+    <text x="1050" y="660" font-size="20">眼镜湖</text>
+    <text x="700" y="430" font-size="22" fill="#8a7a60" letter-spacing="5">华中科技大学 · 示意</text>
   </g>
 </svg>`;
 
@@ -35,7 +39,7 @@ function svgData(svg) {
 
 function coverData(title, color) {
   return svgData(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><rect width="320" height="320" fill="${color}"/><text x="160" y="176" font-family="serif" font-size="34" fill="#fdf8ec" text-anchor="middle">${title}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><rect width="320" height="320" fill="${color}"/><text x="160" y="176" font-family="serif" font-size="34" fill="#fdf8ec" text-anchor="middle" letter-spacing="4">${title}</text></svg>`,
   );
 }
 
@@ -52,53 +56,53 @@ export function createDevManifest(base = '') {
       {
         id: 'library',
         name: '图书馆',
-        u: 0.48,
-        v: 0.29,
-        cover: coverData('图书馆', '#2f4b8f'),
+        u: 0.36,
+        v: 0.34,
+        cover: coverData('图书馆', '#7d8fa3'),
         hitArea: [
-          [0.3, 0.16],
-          [0.66, 0.16],
-          [0.66, 0.37],
-          [0.3, 0.37],
+          [0.21, 0.2],
+          [0.5, 0.2],
+          [0.5, 0.48],
+          [0.21, 0.48],
         ],
       },
       {
         id: 'wutong',
         name: '梧桐语林',
-        u: 0.5,
-        v: 0.63,
-        cover: coverData('梧桐语林', '#3f6b47'),
+        u: 0.575,
+        v: 0.68,
+        cover: coverData('梧桐语林', '#7f9678'),
         hitArea: [
-          [0.36, 0.54],
-          [0.64, 0.54],
-          [0.64, 0.73],
-          [0.36, 0.73],
+          [0.46, 0.57],
+          [0.69, 0.57],
+          [0.69, 0.83],
+          [0.46, 0.83],
         ],
       },
       {
         id: 'youth',
         name: '青年园',
-        u: 0.27,
-        v: 0.9,
-        cover: coverData('青年园', '#8a5a9e'),
+        u: 0.16,
+        v: 0.78,
+        cover: coverData('青年园', '#9a8aa3'),
         hitArea: [
-          [0.12, 0.83],
-          [0.4, 0.83],
-          [0.4, 0.97],
-          [0.12, 0.97],
+          [0.09, 0.71],
+          [0.25, 0.71],
+          [0.25, 0.87],
+          [0.09, 0.87],
         ],
       },
       {
         id: 'lake',
         name: '眼镜湖',
-        u: 0.62,
-        v: 0.86,
-        cover: coverData('眼镜湖', '#3d6b8c'),
+        u: 0.75,
+        v: 0.72,
+        cover: coverData('眼镜湖', '#7f9aa3'),
         hitArea: [
-          [0.44, 0.78],
-          [0.8, 0.78],
-          [0.8, 0.94],
-          [0.44, 0.94],
+          [0.6, 0.6],
+          [0.9, 0.6],
+          [0.9, 0.85],
+          [0.6, 0.85],
         ],
       },
     ],

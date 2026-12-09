@@ -20,6 +20,15 @@ const app = await createAlbumApp({
 window.albumApp = app;
 window.devMap = map;
 
+const countEl = document.querySelector('#count');
+const syncCount = () => {
+  if (!countEl) return;
+  countEl.textContent = String(new Set(app.albums.map((album) => album.locationId)).size);
+};
+syncCount();
+app.on?.('change', syncCount);
+setInterval(syncCount, 1200);
+
 resetBtn.addEventListener('click', async () => {
   if (!confirm('清空本地相册数据？')) return;
   app.destroy();

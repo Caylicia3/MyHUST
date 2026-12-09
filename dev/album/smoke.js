@@ -12,6 +12,8 @@ const log = (message) => {
   out.textContent = lines.join('\n');
 };
 log('module-loaded');
+window.addEventListener('error', (event) => log('page-error=' + (event.message || event.error)));
+window.addEventListener('unhandledrejection', (event) => log('page-rejection=' + (event.reason?.message || event.reason)));
 
 function waitFor(check, timeout = 5000) {
   return new Promise((resolve, reject) => {
@@ -86,18 +88,55 @@ async function main() {
   const edited = await app.store.getAlbum(app.albums[0].id);
   log('album-edited=' + edited.content.payload.text);
 
-  // 3. 点标记 -> 已有相册列表 -> 查看
+  // 3. 给相册补一张图片，点标记 -> 已有相册列表 -> 查看
+  const canvas = document.createElement('canvas');
+  canvas.width = 640;
+  canvas.height = 480;
+  const context = canvas.getContext('2d');
+  const gradient = context.createLinearGradient(0, 0, 640, 480);
+  gradient.addColorStop(0, '#2d4a53');
+  gradient.addColorStop(1, '#c9a227');
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 640, 480);
+  const photoBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+  const photo = {
+    id: 'smoke_photo',
+    kind: 'image',
+    name: '冒烟图.jpg',
+    mime: 'image/jpeg',
+    blob: photoBlob,
+    width: 640,
+    height: 480,
+    createdAt: Date.now(),
+  };
+  await app.store.updateAlbum(
+    { ...app.albums[0], mediaIds: [photo.id], coverMediaId: photo.id },
+    [photo],
+  );
+  await app.reload();
+
   const point = app.markerLayer.toClient(
     spot.u * map.coordinateSize.width,
     spot.v * map.coordinateSize.height,
   );
-  await app.onTap({ clientX: point.x, clientY: point.y - 30 });
+  await app.onTap({ clientX: point.x, clientY: point.y - 22 });
   await waitFor(() => document.querySelector('.mh-album-row'));
   log('location-dialog-rows=' + document.querySelectorAll('.mh-album-row').length);
   document.querySelector('.mh-album-row').click();
   await waitFor(() => document.querySelector('.mh-viewer-cover'));
   log('viewer-opened=true');
   log('viewer-text=' + document.querySelector('.mh-viewer-text').textContent.trim());
+
+  // 3b. 灯箱：点缩略图或封面放大，确认图片真的加载出来了
+  log('viewer-images=' + document.querySelectorAll('.mh-viewer-media img').length);
+  const zoomTarget = document.querySelector('.mh-viewer-media img') ?? document.querySelector('.mh-viewer-cover');
+  zoomTarget?.click();
+  await waitFor(() => document.querySelector('.mh-dialog[open] img.mh-lightbox-img'));
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  const lightboxImage = document.querySelector('.mh-dialog[open] img.mh-lightbox-img');
+  log('lightbox-loaded=' + (lightboxImage.naturalWidth > 0));
+  await clickButton((button) => button.textContent.includes('返回'));
+  await waitFor(() => document.querySelector('.mh-viewer-cover'));
 
   // 4. 导出备份
   const { blob, manifest: backup } = await exportBackup(app.store);

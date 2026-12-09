@@ -3,85 +3,128 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>B 模块独立开发页 · 平面地图相册</title>
+    <title>华科物语 · 拾光地图</title>
     <style>
       :root {
-        --paper: #f4ecdc;
-        --ink: #2c2a26;
-        --line: #d9cdb6;
+        --paper: #f7f2e6;
+        --ink: #3b362e;
+        --muted: #948b78;
+        --line: #e2d8c4;
+        --sage: #6f8568;
       }
       * { box-sizing: border-box; }
       body {
         margin: 0;
-        background: radial-gradient(circle at 20% 0%, #fbf5e7, var(--paper) 60%);
         color: var(--ink);
-        font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+        background:
+          radial-gradient(1200px 600px at 12% -10%, #fdf9ee 0%, transparent 60%),
+          radial-gradient(900px 500px at 100% 0%, #f4ecd9 0%, transparent 55%),
+          var(--paper);
+        font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+        -webkit-font-smoothing: antialiased;
       }
-      header.top {
+      .page {
+        width: min(980px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 44px 0 80px;
+      }
+
+      .masthead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+      .masthead h1 {
+        margin: 0;
+        font-size: clamp(24px, 3.2vw, 32px);
+        font-weight: 500;
+        letter-spacing: 0.22em;
+      }
+      .masthead h1 em { font-style: normal; color: var(--muted); margin: 0 0.4em; font-weight: 400; }
+      .masthead .sub {
+        margin: 10px 0 0;
+        font-size: 11px;
+        letter-spacing: 0.24em;
+        color: var(--muted);
+      }
+      .masthead .meta {
         display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 20px 28px 10px;
-        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: var(--muted);
       }
-      h1 { margin: 0; font-size: 24px; letter-spacing: 0.06em; }
-      .sub { color: #7a7365; font-size: 13px; }
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(320px, 1fr) minmax(420px, 1.15fr);
-        gap: 20px;
-        padding: 12px 28px 32px;
-        align-items: start;
-      }
-      @media (max-width: 900px) {
-        .layout { grid-template-columns: 1fr; }
-      }
+      .masthead .meta b { font-weight: 500; color: var(--sage); letter-spacing: 0.1em; }
+
+      .map-wrap { margin-top: 26px; }
       #map {
-        height: min(72vh, 720px);
+        height: min(50vh, 540px);
         border: 1px solid var(--line);
-        border-radius: 16px;
+        border-radius: 14px;
         overflow: hidden;
-        background: #fffdf7;
-        box-shadow: 0 16px 40px rgba(50, 40, 20, 0.1);
+        background: #f6efe0;
       }
+      #map svg { background: #f6efe0; }
+      .map-hint {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 12px 2px 0;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+      .map-hint span::before { content: "·"; margin-right: 6px; color: var(--line); }
+
       #browse {
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px;
-        background: rgba(255, 253, 247, 0.9);
-        min-height: 240px;
+        margin-top: 42px;
+        padding-top: 26px;
+        border-top: 1px solid var(--line);
       }
-      .tip {
-        margin: 10px 28px 0;
-        font-size: 13px;
-        color: #7a7365;
+
+      #reset {
+        font: inherit;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 0 0 2px;
+        cursor: pointer;
       }
-      .tip kbd {
-        border: 1px solid var(--line);
-        border-bottom-width: 2px;
-        border-radius: 6px;
-        padding: 1px 6px;
-        font-size: 12px;
-        background: #fff;
+      #reset:hover { color: var(--ink); border-color: #cbb892; }
+
+      @media (max-width: 640px) {
+        .page { width: calc(100% - 28px); padding-top: 28px; }
+        .masthead .meta { margin-top: 12px; }
+        #map { height: auto; aspect-ratio: 14 / 9; }
       }
     </style>
   </head>
   <body>
-    <header class="top">
-      <div>
-        <h1>平面地图相册 · B 模块独立开发页</h1>
-        <p class="sub">替身地图只实现拖拽/滚轮缩放/tap，用于在没有 A、C 的情况下跑通相册全流程。</p>
+    <main class="page">
+      <header class="masthead">
+        <div>
+          <h1>华科物语<em>·</em>拾光地图</h1>
+          <p class="sub">喻园 · 珞喻路 1037 号 · 森林大学</p>
+        </div>
+        <div class="meta">
+          <span>在 <b id="count">0</b> 个地方留下过痕迹</span>
+          <button id="reset" type="button">清空本地数据</button>
+        </div>
+      </header>
+
+      <div class="map-wrap">
+        <div id="map"></div>
+        <p class="map-hint">
+          <span>点击地图任意位置，记录一处拾光</span>
+          <span>滚轮缩放 · 拖动平移</span>
+          <span>数据只保存在这台电脑的浏览器里</span>
+        </p>
       </div>
-      <button id="reset" type="button">清空本地数据</button>
-    </header>
-    <p class="tip">
-      操作：拖动地图、滚轮缩放；<kbd>单击</kbd>建筑或空地开始记录；<kbd>双击</kbd>模拟「展开」（替身地图只发事件）。
-    </p>
-    <main class="layout">
-      <div id="map"></div>
-      <div id="browse"></div>
+
+      <section id="browse"></section>
     </main>
+
     <div id="modal"></div>
     <script type="module" src="./main.js"></script>
   </body>

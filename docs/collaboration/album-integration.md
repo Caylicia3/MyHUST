@@ -50,6 +50,7 @@ B 独占 IndexedDB（库名 `myhust`，版本 1，对象仓库 `locations` / `al
 
 - 坐标一律用归一化 `u = x / width`、`v = y / height`，范围 0–1。
 - 只有 B 写库；A 若要"从 URL 打开某本相册"，告诉 B 加一个 `openAlbumById(id)` 之类的入口，不要自己操作 store。
+- 相册正文存在 `album.content = { schemaVersion: 1, payload: { text, author } }`；`author` 是可选的署名，查看器会渲染成 `@署名`。A 只读展示时不要依赖别的字段。
 
 ## 4. 地图清单（manifest）
 
@@ -93,8 +94,9 @@ A 不需要参与，除非要把备份入口放到别处。
 ## 7. 本地验证
 
 ```bash
-npm test                       # 单元测试（ZIP、备份校验、地标命中）
-node dev/album/smoke-run.mjs   # 无头冒烟：建相册、编辑、查看、导出、冲突导入、删除、恢复
+node --test "tests/*.test.js"   # 单元测试（ZIP、备份校验、地标命中）
+node dev/album/smoke-run.mjs    # 无头冒烟：建相册、编辑、查看、灯箱、导出、冲突导入、删除、恢复
+node dev/album/serve.mjs 4173   # 审查用静态服务器，打开 http://127.0.0.1:4173/dev/album/index.html
 ```
 
 `dev/album/index.html` 是手动开发页（替身地图 + 浏览区），不打包进正式页面。

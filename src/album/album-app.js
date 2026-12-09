@@ -167,7 +167,7 @@ class AlbumApp {
     const head = h(
       'header',
       { class: 'mh-browse-head' },
-      h('h2', { class: 'mh-browse-title', text: '我的相册' }),
+      h('h2', { class: 'mh-browse-title' }, '我的拾光', (this.titleCount = h('span', { text: '' }))),
       toolbar,
     );
     this.browseRoot.append(head, this.statusNode);
@@ -185,6 +185,7 @@ class AlbumApp {
       .sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
 
     if (!albums.length) {
+      if (this.titleCount) this.titleCount.textContent = '';
       grid.appendChild(
         h('div', {
           class: 'mh-empty',
@@ -193,10 +194,12 @@ class AlbumApp {
       );
       return;
     }
+    if (this.titleCount) this.titleCount.textContent = `${albums.length} 则`;
 
     for (const album of albums) {
       const cover = this.coverUrlFor(album, this.browsePool);
       const location = this.locations.find((item) => item.id === album.locationId);
+      const text = album.content?.payload?.text ?? '';
       const card = h(
         'button',
         { class: 'mh-card', type: 'button', onclick: () => this.openAlbum(album) },
@@ -207,8 +210,9 @@ class AlbumApp {
           h('h3', { class: 'mh-card-title', text: album.title || '未命名相册' }),
           h('p', {
             class: 'mh-card-meta',
-            text: `${location ? this.locationTitle(location) : '未知位置'} · ${album.mediaIds?.length ?? 0} 项`,
+            text: `${location ? this.locationTitle(location) : '未知位置'} · ${album.mediaIds?.length ?? 0} 项 · ${fmtDate(album.updatedAt || album.createdAt)}`,
           }),
+          text ? h('p', { class: 'mh-card-text', text }) : null,
         ),
       );
       grid.appendChild(card);
@@ -293,7 +297,7 @@ class AlbumApp {
 
     this.modal.show({
       title: this.locationTitle(location),
-      subtitle: albums.length ? `${albums.length} 本相册` : '还没有相册',
+      subtitle: albums.length ? `${albums.length} 则记录` : '还没有记录',
       body,
       footer,
       onClose: () => pool.releaseAll(),
@@ -322,6 +326,7 @@ class AlbumApp {
         album: album ?? null,
         title: album?.title ?? (draft?.landmarkId ? this.landmarkOf(draft)?.name ?? '' : ''),
         text: album?.content?.payload?.text ?? '',
+        author: album?.content?.payload?.author ?? '',
         media,
         coverMediaId: album?.coverMediaId ?? null,
       };
@@ -359,7 +364,7 @@ class AlbumApp {
 
       this.modal.show({
         title: mode === 'edit' ? '编辑相册' : '新建相册',
-        subtitle: '保存后才会在浏览区出现',
+        subtitle: mode === 'edit' ? '保存后立即同步到标记和下方浏览区' : '保存后才会在浏览区出现',
         body: editor.root,
         footer,
         onClose: () => {
@@ -489,7 +494,7 @@ class AlbumApp {
           title,
           coverMediaId: coverMediaId ?? null,
           mediaIds: media.filter((item) => item.kind !== 'cover').map((item) => item.id),
-          content: { schemaVersion: 1, payload: { text: fields.text } },
+          content: { schemaVersion: 1, payload: { text: fields.text, author: fields.author } },
           createdAt: now,
           updatedAt: now,
         };
@@ -498,7 +503,7 @@ class AlbumApp {
         const album = { ...state.album };
         album.title = title;
         album.mediaIds = media.filter((item) => item.kind !== 'cover').map((item) => item.id);
-        album.content = { schemaVersion: 1, payload: { text: fields.text } };
+        album.content = { schemaVersion: 1, payload: { text: fields.text, author: fields.author } };
         album.coverMediaId = state.coverMediaId ?? album.coverMediaId ?? null;
         album.updatedAt = now;
         // 只把本次新增的媒体落库，已有媒体不重复写
@@ -522,13 +527,24 @@ class AlbumApp {
     const cover = this.coverUrlFor(album, pool);
     this.lastDialog = { album, media };
 
+    const location = this.locations.find((item) => item.id === album.locationId);
+    const place = location ? this.locationTitle(location) : album.content?.payload?.mapName ?? '';
+    const stamp = new Date(album.updatedAt || album.createdAt || Date.now());
+    const month = `${stamp.getFullYear()}.${String(stamp.getMonth() + 1).padStart(2, '0')}`;
+    const chips = [place, `${media.length} 则`, month].filter(Boolean);
+
     const body = viewerBody({
       album,
       media,
       coverUrl: cover,
+      locationTitle: place,
+      chips,
+      onOpenCover: media.some((item) => item.id === album.coverMediaId)
+        ? () => this.openLightbox(media.find((item) => item.id === album.coverMediaId))
+        : null,
       onOpenImage: {
         urlFor: (item) => pool.get(item.blob),
-        onOpen: (item) => this.openLightbox(item, pool),
+        onOpen: (item) => this.openLightbox(item),
       },
     });
 
@@ -551,14 +567,16 @@ class AlbumApp {
 
     this.modal.show({
       title: album.title || '未命名相册',
-      subtitle: fmtDate(album.updatedAt || album.createdAt),
       body,
       footer,
       onClose: () => pool.releaseAll(),
     });
   }
 
-  openLightbox(item, pool) {
+  openLightbox(item) {
+    if (!item?.blob) return;
+    // 查看器的 ObjectURL 池在切屏时会被释放，灯箱必须自己建一份
+    const pool = createUrlPool();
     const url = pool.get(item.blob);
     this.modal.show({
       title: item.name || '图片',

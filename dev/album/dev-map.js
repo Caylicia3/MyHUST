@@ -18,7 +18,7 @@ export async function createDevMap({ container, manifest }) {
   const svg = el('svg', {
     class: 'dev-map-svg',
     viewBox: `0 0 ${width} ${height}`,
-    preserveAspectRatio: 'xMidYMid meet',
+    preserveAspectRatio: 'xMidYMid slice',
     role: 'img',
     'aria-label': '开发用地图',
   });

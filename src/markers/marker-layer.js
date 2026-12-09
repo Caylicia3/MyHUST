@@ -107,20 +107,20 @@ export class MarkerLayer {
     if (icon) {
       const image = svgEl('image', {
         href: icon,
-        x: '-16',
-        y: '-40',
-        width: '32',
-        height: '40',
+        x: '-12',
+        y: '-30',
+        width: '24',
+        height: '30',
         'pointer-events': 'none',
       });
       group.appendChild(image);
     } else {
       group.appendChild(svgEl('path', {
-        d: 'M0 0 C -11 -14 -14 -22 -14 -30 A 14 14 0 1 1 14 -30 C 14 -22 11 -14 0 0 Z',
+        d: 'M0 0 C -8 -10.5 -10.5 -16.5 -10.5 -22.5 A 10.5 10.5 0 1 1 10.5 -22.5 C 10.5 -16.5 8 -10.5 0 0 Z',
         class: 'mh-marker-pin',
         'pointer-events': 'none',
       }));
-      group.appendChild(svgEl('circle', { cx: '0', cy: '-30', r: '5.5', class: 'mh-marker-dot' }));
+      group.appendChild(svgEl('circle', { cx: '0', cy: '-22.5', r: '4.2', class: 'mh-marker-dot' }));
     }
     group.appendChild(svgEl('title', {})).textContent = location.title ?? '相册标记';
     return group;

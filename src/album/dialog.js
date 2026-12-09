@@ -14,6 +14,8 @@ export class Modal {
       this.close();
     });
     this.el.addEventListener('close', () => {
+      // close 事件是异步派发的：期间又被 show 打开时不能清空新内容
+      if (this.el.open) return;
       const callback = this.onClose;
       this.onClose = null;
       this.el.replaceChildren();
