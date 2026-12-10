@@ -1,12 +1,11 @@
 import './app/styles.css';
 import { connectMapShell } from './app/map-shell.js';
-import { mountDemoMap } from './app/preview-map.js';
+import { createCampusMap } from '../dev/ai-map-concept/campus-map.js';
+import { createAlbumApp } from './album/album-app.js';
+import { CAMPUS_MANIFEST, CAMPUS_MAP_URL } from './map-manifest.js';
 
-// A 只做初始化与接线（协议 6.3）。占位地图仅用于本页面预览；C/B 交付后按下面两行替换，
-// 其余顺序与销毁逻辑不变：
-//   import { createCampusMap } from './map/index.js';   // C：src/map/
-//   import { createAlbumApp } from './album/index.js';  // B：src/album/
-// 初始化顺序：容器就绪 → 加载 C 的清单 → createCampusMap → 外壳接线 → createAlbumApp。
+// A 只做初始化与接线（协议 6.3）。
+// 初始化顺序：容器就绪 → 地图清单 → createCampusMap → 外壳接线 → createAlbumApp。
 // 卸载顺序：albumApp.destroy() → shell.destroy() → map.destroy()。
 
 const container = document.querySelector('#map-container');
@@ -28,20 +27,27 @@ function showError(message) {
 }
 
 try {
-  // 1. 正式接入：const manifest = await loadManifest('campus/manifest.json');
-  // 2. 正式接入：map = await createCampusMap({ container, manifest });
-  map = await mountDemoMap({ container });
-  // 3. A 的外壳只响应 expand-request，不在地图上加任何点击监听；tap 全部留给 B。
+  map = await createCampusMap({ container, url: CAMPUS_MAP_URL });
+  stage = 'shell';
+  // A 的外壳只管理展开/收起；tap 全部留给 B。
   shell = connectMapShell({ map });
-  // 4. 正式接入：albumApp = await createAlbumApp({ map, manifest, browseContainer, modalContainer, config });
   stage = 'album';
+  albumApp = await createAlbumApp({
+    map,
+    manifest: CAMPUS_MANIFEST,
+    browseContainer,
+    modalContainer,
+    config: { assetBase: window.location.origin },
+  });
+  // 仅开发/验收使用，不参与业务逻辑。
+  if (import.meta.env.DEV) window.myHUST = { map, shell, albumApp };
 } catch (error) {
   // 任一模块初始化失败都退回干净状态并说明原因，不留半初始化页面，也不假装保存成功。
   albumApp?.destroy();
   shell?.destroy();
   map?.destroy();
   albumApp = shell = map = null;
-  showError(stage === 'map' ? '地图暂时未能载入，请刷新页面重试。' : '相册功能暂时未能载入，请刷新页面重试。');
+  showError(stage === 'album' ? '相册功能暂时未能载入，请刷新页面重试。' : '地图暂时未能载入，请刷新页面重试。');
   console.error(`MyHUST init failed at stage "${stage}":`, error);
 } finally {
   container.setAttribute('aria-busy', 'false');
@@ -52,4 +58,5 @@ window.addEventListener('pagehide', () => {
   albumApp?.destroy();
   shell?.destroy();
   map?.destroy();
+  if (import.meta.env.DEV) delete window.myHUST;
 }, { once: true });

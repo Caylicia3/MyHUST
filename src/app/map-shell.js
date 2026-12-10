@@ -9,6 +9,15 @@ export function connectMapShell({ map }) {
   let expanded = false, savedScroll = 0, savedFocus, animation, revision = 0;
   const frame = r => ({ left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
 
+  function syncMapMode(next) {
+    map.setInteraction?.(next);
+    const width = Number(map.coordinateSize?.width);
+    const height = Number(map.coordinateSize?.height);
+    if (!width || !height || !map.setFrame) return;
+    const rect = [0, 0, width, height];
+    map.setFrame(next ? { type: 'fit', rect } : { type: 'fixed', viewBox: rect });
+  }
+
   function finishClosed() {
     slot.append(shell);
     shell.classList.remove('mh-app-map-expanded');
@@ -22,6 +31,7 @@ export function connectMapShell({ map }) {
     window.scrollTo({ top: savedScroll, behavior: 'instant' });
     if (savedFocus?.isConnected) savedFocus.focus({ preventScroll: true });
     map.resize();
+    syncMapMode(false);
   }
 
   async function setExpanded(next) {
@@ -31,6 +41,7 @@ export function connectMapShell({ map }) {
     const ticket = ++revision;
     animation?.cancel();
     expanded = next;
+    if (!next) map.setInteraction?.(false);
     if (next && overlay.hidden) {
       savedScroll = window.scrollY;
       savedFocus = document.activeElement;
@@ -63,6 +74,7 @@ export function connectMapShell({ map }) {
     if (next) {
       Object.assign(shell.style, { width: '100%', height: '100%' });
       map.resize();
+      syncMapMode(true);
     } else finishClosed();
   }
   const toggle = () => setExpanded(!expanded);
@@ -84,6 +96,9 @@ export function connectMapShell({ map }) {
     }
   }
   document.addEventListener('keydown', onKeyDown);
+  const onWindowResize = () => map.resize();
+  window.addEventListener('resize', onWindowResize);
+  syncMapMode(false);
   return { destroy() {
     ++revision;
     animation?.cancel();
@@ -92,5 +107,6 @@ export function connectMapShell({ map }) {
     expandButton.removeEventListener('click', toggle);
     exploreButton.removeEventListener('click', open);
     document.removeEventListener('keydown', onKeyDown);
+    window.removeEventListener('resize', onWindowResize);
   } };
 }

@@ -94,12 +94,37 @@ A 不需要参与，除非要把备份入口放到别处。
 ## 7. 本地验证
 
 ```bash
-node --test "tests/*.test.js"   # 单元测试（ZIP、备份校验、地标命中）
-node dev/album/smoke-run.mjs    # 无头冒烟：建相册、编辑、查看、灯箱、导出、冲突导入、删除、恢复
-node dev/album/serve.mjs 4173   # 审查用静态服务器，打开 http://127.0.0.1:4173/dev/album/index.html
+node --test "tests/*.test.js"        # 单元测试（ZIP、备份校验、地标命中）
+node dev/album/smoke-run.mjs         # 无头冒烟：建相册、编辑、查看、灯箱、导出、冲突导入、删除、恢复
+node dev/album/integration-run.mjs   # 整合冒烟：真实首页 + 真实鼠标点地图建相册 + 刷新持久化 + 点标记
+node dev/album/build-check.mjs       # 生产构建自检：A 首页 + B 相册 + C 地图能一起打包
+node dev/album/serve.mjs 4173        # 审查用静态服务器，打开 http://127.0.0.1:4173/dev/album/index.html
 ```
 
 `dev/album/index.html` 是手动开发页（替身地图 + 浏览区），不打包进正式页面。
+
+## 8. 已在 main 骨架上的接线（`b/album-integration`）
+
+分支 `b/album-integration` 基于 `origin/main`，把 B 的相册模块接进了真实首页，`src/main.js` 里已经写好：
+
+```js
+import { createCampusMap } from '../dev/ai-map-concept/campus-map.js';
+import { createAlbumApp } from './album/album-app.js';
+import { CAMPUS_MANIFEST, CAMPUS_MAP_URL } from './map-manifest.js';
+
+map = await createCampusMap({ container, url: CAMPUS_MAP_URL });
+shell = connectMapShell({ map });
+albumApp = await createAlbumApp({ map, manifest: CAMPUS_MANIFEST, browseContainer, modalContainer });
+```
+
+A 拿到后要注意的四点：
+
+1. **地图模块位置**：`campus-map.js` 仍在 `dev/ai-map-concept/`（A 替 C 写的那份）。C 之后上传自己的模块时，只需把 `src/main.js` 里的 import 换成 `src/map/index.js`，其余不动。
+2. **清单在 `src/map-manifest.js`**：`landmarks` 目前为空数组——C 的 SVG 还没有地标 ID 与 `hitArea`，所以现在点地图任意位置都是「自由点」，地点标题显示成「地图上的回忆 · u,v」。C 补齐地标后，往 `landmarks` 里填即可，B 的命中与封面裁图会自动生效。
+3. **内嵌态不可编辑**：地图默认 `setInteraction(false)`，不拦截滚轮也不发 `tap`；点「展开校园地图」进入全屏后才打开交互。也就是说**现在要在展开态下点地图才能建相册**。如果希望内嵌态也能点，需要改 A 的外壳策略。
+4. **外壳新增了取景同步**：`src/app/map-shell.js` 里加了 `syncMapMode()`，收起时用 `fixed` 取景、展开时用 `fit` 取景，并监听 `resize` 调用 `map.resize()`。这是为了配合 `campus-map.js` 的取景模型，替换地图模块时要一并复核。
+
+`window.myHUST = { map, shell, albumApp }` 只在 `import.meta.env.DEV` 下挂载，供整合冒烟与调试使用，生产构建里没有。
 
 ## 8. 尚未定稿的产品问题
 

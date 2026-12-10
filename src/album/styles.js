@@ -3,7 +3,7 @@
 export const ALBUM_STYLE_ID = 'mh-album-styles';
 
 export const ALBUM_CSS = String.raw`
-.mh-app, .mh-dialog, .mh-toast {
+.mh-app, .mh-browse, .mh-dialog, .mh-toast {
   --mh-paper: #f7f2e6;
   --mh-paper-soft: #fcf8ee;
   --mh-ink: #3b362e;
@@ -16,6 +16,7 @@ export const ALBUM_CSS = String.raw`
   --mh-warm: #b79a6d;
   --mh-danger: #a4593f;
   font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  color-scheme: light;
   color: var(--mh-ink);
   -webkit-font-smoothing: antialiased;
 }
@@ -40,7 +41,7 @@ export const ALBUM_CSS = String.raw`
 .mh-btn-danger { color: var(--mh-danger); border-color: #ddc7bb; }
 .mh-btn-danger:hover { color: #8d4531; border-color: #c08e7c; background: rgba(164, 89, 63, 0.06); }
 
-.mh-app button { font-family: inherit; }
+.mh-app button, .mh-browse button { font-family: inherit; }
 
 .mh-icon-btn {
   width: 30px;
@@ -322,7 +323,7 @@ export const ALBUM_CSS = String.raw`
   transition: opacity 0.25s ease, transform 0.25s ease;
   z-index: 9999;
 }
-.mh-toast.mh-toast-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.mh-toast[data-show="true"] { opacity: 1; transform: translateX(-50%) translateY(0); }
 `;
 
 /**

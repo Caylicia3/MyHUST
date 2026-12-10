@@ -65,6 +65,7 @@ class AlbumApp {
     this.map = map;
     this.manifest = manifest;
     this.browseContainer = browseContainer;
+    this.modalContainer = modalContainer ?? null;
     this.config = { mergeDistance: 0.02, ...config };
     this.store = null;
     this.markerLayer = null;
@@ -86,7 +87,7 @@ class AlbumApp {
 
   async init() {
     this.store = await AlbumStore.open();
-    this.modal = new Modal(this.modalContainer ?? document.body);
+    this.modal = new Modal(this.modalContainer);
     this.markerLayer = new MarkerLayer({
       map: this.map,
       manifest: this.manifest,
@@ -189,7 +190,7 @@ class AlbumApp {
       grid.appendChild(
         h('div', {
           class: 'mh-empty',
-          text: '还没有相册。在地图上点一个位置，就能开始记录。',
+          text: '还没有相册。展开地图后，点一个位置就能开始记录。',
         }),
       );
       return;
