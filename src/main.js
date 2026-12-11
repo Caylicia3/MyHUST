@@ -2,6 +2,8 @@ import './app/styles.css';
 import { connectMapShell } from './app/map-shell.js';
 import { createCampusMap } from '../dev/ai-map-concept/campus-map.js';
 import { createAlbumApp } from './album/album-app.js';
+import { createClickSound } from './audio/audio.js';
+import { mountMusicToggle } from './audio/music-toggle.js';
 import { CAMPUS_MANIFEST, CAMPUS_MAP_URL } from './map-manifest.js';
 
 // A 只做初始化与接线（协议 6.3）。
@@ -11,11 +13,26 @@ import { CAMPUS_MANIFEST, CAMPUS_MAP_URL } from './map-manifest.js';
 const container = document.querySelector('#map-container');
 const browseContainer = document.querySelector('#browse-container');
 const modalContainer = document.querySelector('#modal-container');
+const header = document.querySelector('.mh-app-header');
 
 let map = null;
 let shell = null;
 let albumApp = null;
+let musicToggle = null;
+let clickSound = null;
 let stage = 'map';
+
+// 音频与地图、相册互不依赖：地图或相册初始化失败时，背景音乐和点击音效照常工作。
+try {
+  if (header) musicToggle = mountMusicToggle(header);
+  clickSound = createClickSound();
+} catch (error) {
+  musicToggle?.destroy();
+  musicToggle = null;
+  clickSound = null;
+  console.error('MyHUST audio init failed:', error);
+}
+if (import.meta.env.DEV) window.myHUSTAudio = { musicToggle, clickSound };
 
 function showError(message) {
   container.replaceChildren();
@@ -58,5 +75,10 @@ window.addEventListener('pagehide', () => {
   albumApp?.destroy();
   shell?.destroy();
   map?.destroy();
-  if (import.meta.env.DEV) delete window.myHUST;
+  musicToggle?.destroy();
+  clickSound?.destroy();
+  if (import.meta.env.DEV) {
+    delete window.myHUST;
+    delete window.myHUSTAudio;
+  }
 }, { once: true });

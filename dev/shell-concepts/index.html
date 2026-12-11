@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151617" />
+    <meta name="description" content="MyHUST 首屏外壳的五个视觉方向，演示同一地图节点的连续展开动画。" />
+    <title>MyHUST · 五个首屏方向</title>
+  </head>
+  <body data-concept="1">
+    <a class="concept-skip" href="#main">跳到主要内容</a>
+    <aside class="concept-switcher" aria-label="原型方案切换">
+      <div class="concept-switcher-title"><span>MyHUST / SHELL STUDIES</span><strong>五种首屏方向</strong></div>
+      <nav class="concept-tabs" aria-label="选择视觉方案">
+        <a href="?concept=1" data-concept-link="1"><span>01</span>暗金典藏</a>
+        <a href="?concept=2" data-concept-link="2"><span>02</span>纸上校刊</a>
+        <a href="?concept=3" data-concept-link="3"><span>03</span>瑞士网格</a>
+        <a href="?concept=4" data-concept-link="4"><span>04</span>数字夜游</a>
+        <a href="?concept=5" data-concept-link="5"><span>05</span>森系手账</a>
+      </nav>
+    </aside>
+
+    <div class="concept-page" id="page-shell">
+      <header class="concept-header">
+        <a class="concept-brand" href="#map-section" aria-label="MyHUST 首页">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M5 26V8l13 8 13-8v18M18 16v14" /></svg>
+          <span>MyHUST<span class="concept-brand-dot">.</span></span>
+        </a>
+        <nav class="concept-nav" aria-label="主导航">
+          <a href="#map-section" aria-current="page">校园地图</a>
+          <a href="#albums">回忆相册</a>
+        </nav>
+        <span class="concept-header-note" id="concept-header-note">校园里的片刻，值得收藏。</span>
+      </header>
+
+      <main id="main">
+        <section class="concept-hero" id="map-section" aria-labelledby="hero-title">
+          <div class="concept-copy mh-app-copy">
+            <p class="concept-kicker" id="concept-kicker">CAMPUS MEMORY ARCHIVE · 01</p>
+            <h1 id="hero-title">
+              <span id="title-line-1">走过的地方，</span>
+              <span id="title-line-2">都有一段</span>
+              <span id="title-line-3">想留住的回忆。</span>
+            </h1>
+            <p class="concept-description" id="concept-description">把照片、文字和声音，留在熟悉的坐标。<br />再回到这里，让记忆慢慢展开。</p>
+            <div class="concept-actions">
+              <button class="concept-primary" type="button" id="explore-map">展开校园地图<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></button>
+              <a class="concept-secondary" href="#albums">向下浏览相册<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5" /></svg></a>
+            </div>
+            <div class="concept-copy-foot"><span></span><p id="concept-footnote">一张地图，收藏你的校园时光。</p></div>
+          </div>
+
+          <div class="concept-visual">
+            <div class="concept-light" aria-hidden="true"></div>
+            <div class="concept-decoration" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="concept-visual-top"><span id="visual-caption">HUST · CAMPUS MEMORIES</span><span class="concept-preview-label">地图动效原型</span></div>
+            <div class="concept-map-slot" id="map-slot">
+              <section class="concept-map-shell" id="map-shell" aria-label="校园地图预览" tabindex="-1">
+                <div class="concept-map-bar">
+                  <span><i aria-hidden="true"></i>华中科技大学</span>
+                  <button class="concept-icon-button" id="expand-map" aria-label="展开地图" aria-expanded="false" type="button"><span class="concept-return-label">返回首页</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" /></svg></button>
+                </div>
+                <div class="concept-map-mount" id="map-container" aria-busy="true"><p class="concept-map-status" role="status">正在载入地图…</p></div>
+                <div class="concept-map-bottom"><span>校园布局示意 · 非真实地理数据</span><span class="concept-map-help">点击地图展开<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 16 8-8M8 8h8v8" /></svg></span></div>
+              </section>
+            </div>
+            <div class="concept-visual-bottom"><span id="visual-footnote">熟悉的校园，属于你的故事。</span><span>图片 · 文字 · 声音</span></div>
+          </div>
+        </section>
+
+        <div class="concept-hero-bottom"><a href="#albums"><span class="concept-scroll-icon" aria-hidden="true"></span>往下，还有更多回忆</a><span id="hero-signature">MY HUST. MY STORIES.</span></div>
+        <section class="concept-albums" id="albums" aria-labelledby="albums-title">
+          <div class="concept-albums-heading"><h2 id="albums-title">回忆，会在这里相遇。</h2><a href="#map-section">回到地图<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5" /></svg></a></div>
+          <div class="concept-browse-placeholder"><span>ARCHIVE AREA</span><p>下方相册浏览区保持留白，后续由 B 按统一接口接入。</p></div>
+        </section>
+      </main>
+      <footer class="concept-footer"><span>MyHUST.</span><span id="footer-note">A / 页面外壳与地图展开动效研究</span></footer>
+    </div>
+
+    <div class="concept-map-overlay" id="map-overlay" hidden></div>
+    <div class="concept-modal-root" id="modal-container"></div>
+    <script type="module" src="./concepts.js"></script>
+  </body>
+</html>

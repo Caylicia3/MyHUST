@@ -1,0 +1,183 @@
+:root {
+  color-scheme: light;
+  --mh-ink: #111210;
+  --mh-paper: #c4c6c0;
+  --mh-yellow: #e7df9d;
+  --mh-muted: #555850;
+  /* 地图自身的纸色：全屏覆盖层和地图框底色都用它，页面灰色不外露 */
+  --mh-map-paper: #f9edd3;
+  /* 页头实际高度：舞台用它做负外边距，让地图能铺到页头后面 */
+  --mh-header-h: max(11.8svh, 72px);
+  --mh-map-layer: 40;
+  --mh-modal-layer: 60;
+  font-family: Arial, Helvetica, "Microsoft YaHei UI", sans-serif;
+  font-synthesis: none;
+  color: var(--mh-ink);
+  background: var(--mh-paper);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button { font: inherit; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+svg { display: block; }
+[hidden] { display: none !important; }
+
+.mh-app-skip { position: fixed; top: -80px; left: 20px; z-index: 100; padding: 12px 18px; color: #fff; background: #111; }
+.mh-app-skip:focus { top: 12px; }
+.mh-app-page { max-width: 1920px; margin: auto; }
+.mh-app-lock { overflow: hidden; }
+
+/* ---- 页头：吸顶不动。面板升进页头区域时由 main.js 同步淡出，地图滚出后重新出现 ---- */
+.mh-app-header { position: sticky; top: 0; z-index: 30; height: var(--mh-header-h); padding: 0 3%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--mh-paper); will-change: opacity, transform; }
+/* 品牌区只有文字，没有图标 */
+.mh-app-brand { display: inline-flex; align-items: center; width: max-content; font-size: clamp(15px, 1.25vw, 20px); font-weight: 500; letter-spacing: -.04em; }
+.mh-app-nav { display: flex; align-items: center; gap: clamp(25px, 3.2vw, 50px); }
+.mh-app-nav a { font-size: clamp(12px, .85vw, 14px); }
+.mh-app-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.mh-app-start { justify-self: end; display: inline-flex; align-items: center; gap: 22px; padding: 11px 16px; border: 1px solid #11121014; border-radius: 999px; background: var(--mh-yellow); font-size: clamp(12px, .85vw, 14px); }
+
+/* ---- 舞台：负外边距让它从文档顶端开始，sticky 视口因此一开场就钉住 ---- */
+.mh-app-stage { position: relative; height: 320vh; height: 320svh; margin-top: calc(-1 * var(--mh-header-h)); }
+.mh-app-stage-sticky {
+  /* 面板起始几何：main.js 只读这三个值，不写它们。
+     起始上边缘 49% → 1440×900 下嵌入态面板 1440×459，标题区完整落在地图上方。 */
+  --frame-top-start: 49%;
+  --frame-x-start: .7%;
+  --frame-radius-start: 10px;
+  position: sticky; top: 0; z-index: 1;
+  height: 100vh; height: 100svh;
+  overflow: clip;
+}
+
+/* ---- 标题区：在遮罩之上，随面板上升被盖住并淡出 ---- */
+.mh-app-intro {
+  position: absolute; z-index: 4;
+  top: calc(var(--mh-header-h) + 2svh);
+  left: 3%; right: 3%;
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: clamp(10px, 1.8svh, 20px);
+  will-change: opacity, transform;
+}
+.mh-app-eyebrow { margin: 0; font-size: clamp(12px, .85vw, 14px); letter-spacing: .08em; color: var(--mh-muted); }
+.mh-app-intro h1 { margin: 0; font-size: clamp(30px, min(3.6vw, 6.4svh), 56px); line-height: 1.12; letter-spacing: -.02em; font-weight: 750; }
+.mh-app-description { margin: 0; width: min(46%, 560px); font-size: clamp(13px, min(.95vw, 1.85svh), 16px); line-height: 1.7; color: var(--mh-ink); text-wrap: balance; }
+.mh-app-actions { display: flex; gap: 12px; }
+.mh-app-button { min-height: clamp(38px, 4.7svh, 44px); padding: 0 20px; border: 1px solid #1112101c; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 24px; white-space: nowrap; font-size: clamp(12px, .85vw, 14px); font-weight: 650; letter-spacing: .01em; transition: transform .2s, background .2s; }
+.mh-app-button:hover { transform: translateY(-2px); }
+.mh-app-button-dark { color: #f5f5ef; background: #111210; border-color: #111210; }
+.mh-app-button-dark:hover { background: #2b2c28; }
+.mh-app-button-light { color: #111210; background: #ffffff12; }
+.mh-app-button-light:hover { background: #ffffff35; }
+
+/* ---- 地图层：始终完整存在、尺寸固定；滚动时不重绘，只由遮罩决定露出多少 ---- */
+.mh-app-map-layer {
+  position: absolute; inset: 0; z-index: 1;
+  background: var(--mh-map-paper);
+  will-change: transform;
+}
+.mh-app-map-mount { position: absolute; inset: 0; overflow: hidden; color: #4d462f; }
+/* 地图元素做成容器两倍大：嵌入态接近 1:1 渲染不糊，撑满时缩小显示也不糊。
+   will-change 必须留着，否则每次缩放 Chrome 都会重新栅格化整个 SVG（实测 45ms/帧）。 */
+.mh-app-map-mount svg { position: absolute; left: 0; top: 0; width: 200%; height: 200%; transform-origin: 0 0; display: block; will-change: transform; }
+/* 全屏交给地图模块，元素回到容器尺寸 */
+.mh-app-map-overlay.is-open .mh-app-map-mount svg { width: 100%; height: 100%; }
+.mh-app-map-status { margin: 0; padding: 20px; font-size: 12px; text-align: center; }
+
+.mh-app-map-caption {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 12px 20px; color: #4d462f; font-size: 11px; line-height: 1.5;
+  pointer-events: none;
+}
+/* 署名：内嵌态直接压在地图上，必须有底才读得出来（ODbL 要求署名可读） */
+.mh-app-map-credit { min-width: 0; padding: 3px 10px; border-radius: 999px; background: #f9edd3e6; }
+.mh-app-map-expand, .mh-app-map-back {
+  flex: none; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 12px;
+  min-height: 34px; padding: 0 16px;
+  border: 1px solid #1112101c; border-radius: 999px;
+  color: #111210; background: #ffffffee;
+  font-size: 12px; font-weight: 650; white-space: nowrap;
+  transition: transform .2s, background .2s;
+}
+.mh-app-map-expand:hover, .mh-app-map-back:hover { transform: translateY(-2px); background: #fff; }
+
+/* ---- 遮罩组：页面底色，盖住地图未露出的部分。全部只改 transform，不触发布局与重绘 ---- */
+.mh-app-map-cover {
+  position: absolute; left: 0; top: 0; z-index: 3;
+  width: 100%; height: 100%;
+  background: var(--mh-paper);
+  will-change: transform;
+  pointer-events: none;
+}
+.mh-app-map-cover-side {
+  position: absolute; top: 0; z-index: 3;
+  width: 48px; height: 100%;
+  background: var(--mh-paper);
+  will-change: transform;
+  pointer-events: none;
+}
+.mh-app-map-cover-side.is-left { left: 0; }
+.mh-app-map-cover-side.is-right { right: 0; }
+/* 圆角：固定 10px 半径的缺角片，用 scale 缩放半径，不重绘 */
+.mh-app-map-corner {
+  position: absolute; left: 0; top: 0; z-index: 3;
+  width: 10px; height: 10px;
+  will-change: transform;
+  pointer-events: none;
+}
+.mh-app-map-corner.is-left { transform-origin: 0 0; background: radial-gradient(circle at 100% 100%, transparent 9.6px, var(--mh-paper) 10px); }
+.mh-app-map-corner.is-right { transform-origin: 100% 0; background: radial-gradient(circle at 0 100%, transparent 9.6px, var(--mh-paper) 10px); }
+
+/* ---- 相册区 ---- */
+.mh-app-albums { margin: 0 3%; padding: 70px 0 40px; }
+.mh-app-albums-heading { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.mh-app-albums-heading h2 { margin: 0; font-size: clamp(30px, 3.3vw, 50px); letter-spacing: -.02em; }
+.mh-app-albums-heading a { font-size: 13px; }
+.mh-app-browse-mount { min-height: 160px; padding: 40px 0; color: var(--mh-muted); font-size: 13px; }
+
+/* ---- 全屏覆盖层：背景是地图纸色，所以展开后看不到页面灰色 ---- */
+.mh-app-map-overlay {
+  position: fixed; inset: 0; z-index: var(--mh-map-layer);
+  background: var(--mh-map-paper);
+  pointer-events: none;
+}
+.mh-app-map-overlay.is-open { pointer-events: auto; }
+/* 全屏：地图让出底部一条给署名，署名始终可见，不被地图自带的图例带盖住 */
+.mh-app-map-overlay.is-open .mh-app-map-mount { inset: 0 0 44px 0; }
+.mh-app-map-overlay.is-open .mh-app-map-caption { height: 44px; padding: 0 20px; }
+.mh-app-map-overlay.is-open .mh-app-map-expand { display: none; }
+.mh-app-map-back { position: absolute; right: 20px; top: 18px; z-index: 3; }
+.mh-app-modal-root { position: relative; z-index: var(--mh-modal-layer); }
+
+@media (max-width: 900px) {
+  .mh-app-nav { gap: 22px; }
+  .mh-app-description { width: 60%; }
+}
+/* 矮视口：标题区更占高度，面板起始位置相应下移，避免一开始就压住文字 */
+@media (max-height: 780px) {
+  .mh-app-stage-sticky { --frame-top-start: 54%; }
+}
+@media (max-width: 680px) {
+  .mh-app-header { grid-template-columns: 1fr auto; }
+  .mh-app-nav { display: none; }
+  .mh-app-start { padding: 9px 13px; }
+  .mh-app-stage-sticky { --frame-top-start: 58%; }
+  .mh-app-description { width: 92%; max-width: 420px; }
+  .mh-app-button { padding-inline: 14px; gap: 14px; }
+  .mh-app-map-caption { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+/* 减弱动态效果：不钉住、不做展开，标题区在上、地图整块在下 */
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .mh-app-stage { height: auto; margin-top: 0; }
+  .mh-app-stage-sticky { position: relative; height: auto; overflow: visible; }
+  .mh-app-intro { position: relative; top: auto; left: auto; right: auto; padding: calc(var(--mh-header-h) + 3svh) 3% 5svh; }
+  .mh-app-map-layer { position: relative; inset: auto; height: 100vh; height: 100svh; }
+  .mh-app-map-cover, .mh-app-map-cover-side, .mh-app-map-corner { display: none; }
+}

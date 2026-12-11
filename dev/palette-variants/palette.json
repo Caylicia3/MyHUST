@@ -1,0 +1,1073 @@
+{
+  "metric": "OKLCH chroma C; high saturation threshold C >= 0.15",
+  "base": {
+    "纸底": {
+      "hex": "#EFE4CC",
+      "oklch": [
+        0.921,
+        0.034,
+        86.3
+      ],
+      "hsv": [
+        15,
+        94
+      ]
+    },
+    "线稿": {
+      "hex": "#4A3F35",
+      "oklch": [
+        0.376,
+        0.022,
+        64.3
+      ],
+      "hsv": [
+        28,
+        29
+      ]
+    },
+    "墙面": {
+      "hex": "#D9D2C7",
+      "oklch": [
+        0.866,
+        0.017,
+        79.3
+      ],
+      "hsv": [
+        8,
+        85
+      ]
+    },
+    "植被": {
+      "hex": "#8FA39A",
+      "oklch": [
+        0.697,
+        0.026,
+        166.7
+      ],
+      "hsv": [
+        12,
+        64
+      ]
+    },
+    "水体": {
+      "hex": "#7FA3B5",
+      "oklch": [
+        0.695,
+        0.047,
+        229.9
+      ],
+      "hsv": [
+        30,
+        71
+      ]
+    },
+    "水晶": {
+      "hex": "#6FA8DC",
+      "oklch": [
+        0.713,
+        0.097,
+        247.1
+      ],
+      "hsv": [
+        50,
+        86
+      ]
+    },
+    "窗光": {
+      "hex": "#F0C679",
+      "oklch": [
+        0.847,
+        0.107,
+        81.6
+      ],
+      "hsv": [
+        50,
+        94
+      ]
+    },
+    "道路": {
+      "hex": "#B9A78C",
+      "oklch": [
+        0.737,
+        0.043,
+        78.0
+      ],
+      "hsv": [
+        24,
+        73
+      ]
+    }
+  },
+  "variants": [
+    {
+      "key": "01-calm-deep",
+      "title": "方案 01 · 沉稳典藏",
+      "colors": {
+        "纸底": {
+          "kind": "调整",
+          "hex": "#DFCFB0",
+          "oklch": [
+            0.86,
+            0.045,
+            84
+          ],
+          "hsv": [
+            21,
+            87
+          ],
+          "highSaturation": false
+        },
+        "线稿": {
+          "kind": "调整",
+          "hex": "#2F2115",
+          "oklch": [
+            0.26,
+            0.03,
+            62
+          ],
+          "hsv": [
+            55,
+            18
+          ],
+          "highSaturation": false
+        },
+        "墙面": {
+          "kind": "调整",
+          "hex": "#C0B6A6",
+          "oklch": [
+            0.78,
+            0.025,
+            80
+          ],
+          "hsv": [
+            14,
+            75
+          ],
+          "highSaturation": false
+        },
+        "植被": {
+          "kind": "调整",
+          "hex": "#477F67",
+          "oklch": [
+            0.55,
+            0.07,
+            165
+          ],
+          "hsv": [
+            44,
+            50
+          ],
+          "highSaturation": false
+        },
+        "水体": {
+          "kind": "调整",
+          "hex": "#3B7A98",
+          "oklch": [
+            0.55,
+            0.08,
+            232
+          ],
+          "hsv": [
+            61,
+            60
+          ],
+          "highSaturation": false
+        },
+        "水晶": {
+          "kind": "调整",
+          "hex": "#0778FF",
+          "oklch": [
+            0.6,
+            0.219,
+            258
+          ],
+          "hsv": [
+            97,
+            100
+          ],
+          "highSaturation": true
+        },
+        "窗光": {
+          "kind": "调整",
+          "hex": "#F5AF00",
+          "oklch": [
+            0.8,
+            0.166,
+            80
+          ],
+          "hsv": [
+            100,
+            96
+          ],
+          "highSaturation": true
+        },
+        "道路": {
+          "kind": "调整",
+          "hex": "#9B825D",
+          "oklch": [
+            0.62,
+            0.06,
+            76
+          ],
+          "hsv": [
+            40,
+            61
+          ],
+          "highSaturation": false
+        },
+        "纸底→墙面": {
+          "kind": "过渡",
+          "hex": "#D0C2AB",
+          "oklch": [
+            0.82,
+            0.035,
+            82
+          ],
+          "hsv": [
+            18,
+            82
+          ],
+          "highSaturation": false
+        },
+        "墙面→道路": {
+          "kind": "过渡",
+          "hex": "#AE9B7F",
+          "oklch": [
+            0.7,
+            0.045,
+            78
+          ],
+          "hsv": [
+            27,
+            68
+          ],
+          "highSaturation": false
+        },
+        "植被→水体": {
+          "kind": "过渡",
+          "hex": "#317F81",
+          "oklch": [
+            0.55,
+            0.075,
+            198
+          ],
+          "hsv": [
+            62,
+            51
+          ],
+          "highSaturation": false
+        },
+        "道路→线稿": {
+          "kind": "过渡",
+          "hex": "#5D4932",
+          "oklch": [
+            0.42,
+            0.045,
+            70
+          ],
+          "hsv": [
+            46,
+            36
+          ],
+          "highSaturation": false
+        }
+      },
+      "swatches": [
+        [
+          "#DFCFB0",
+          "#2F2115",
+          "#C0B6A6",
+          "#477F67"
+        ],
+        [
+          "#3B7A98",
+          "#0778FF",
+          "#F5AF00",
+          "#9B825D"
+        ],
+        [
+          "#D0C2AB",
+          "#AE9B7F",
+          "#317F81",
+          "#5D4932"
+        ]
+      ]
+    },
+    {
+      "key": "02-clear-bright",
+      "title": "方案 02 · 清透明亮",
+      "colors": {
+        "纸底": {
+          "kind": "调整",
+          "hex": "#F4EEE0",
+          "oklch": [
+            0.95,
+            0.02,
+            88
+          ],
+          "hsv": [
+            8,
+            96
+          ],
+          "highSaturation": false
+        },
+        "线稿": {
+          "kind": "调整",
+          "hex": "#4E3F31",
+          "oklch": [
+            0.38,
+            0.03,
+            66
+          ],
+          "hsv": [
+            37,
+            31
+          ],
+          "highSaturation": false
+        },
+        "墙面": {
+          "kind": "调整",
+          "hex": "#E2DDD5",
+          "oklch": [
+            0.9,
+            0.012,
+            82
+          ],
+          "hsv": [
+            6,
+            89
+          ],
+          "highSaturation": false
+        },
+        "植被": {
+          "kind": "调整",
+          "hex": "#00CC5F",
+          "oklch": [
+            0.74,
+            0.204,
+            150
+          ],
+          "hsv": [
+            100,
+            80
+          ],
+          "highSaturation": true
+        },
+        "水体": {
+          "kind": "调整",
+          "hex": "#5CB8DA",
+          "oklch": [
+            0.74,
+            0.1,
+            225
+          ],
+          "hsv": [
+            58,
+            85
+          ],
+          "highSaturation": false
+        },
+        "水晶": {
+          "kind": "调整",
+          "hex": "#0A82FF",
+          "oklch": [
+            0.62,
+            0.208,
+            256
+          ],
+          "hsv": [
+            96,
+            100
+          ],
+          "highSaturation": true
+        },
+        "窗光": {
+          "kind": "调整",
+          "hex": "#FFC84C",
+          "oklch": [
+            0.86,
+            0.149,
+            84
+          ],
+          "hsv": [
+            70,
+            100
+          ],
+          "highSaturation": false
+        },
+        "道路": {
+          "kind": "调整",
+          "hex": "#CABBA5",
+          "oklch": [
+            0.8,
+            0.035,
+            78
+          ],
+          "hsv": [
+            18,
+            79
+          ],
+          "highSaturation": false
+        },
+        "纸底高光": {
+          "kind": "过渡",
+          "hex": "#FAF6EE",
+          "oklch": [
+            0.975,
+            0.012,
+            88
+          ],
+          "hsv": [
+            5,
+            98
+          ],
+          "highSaturation": false
+        },
+        "植被浅色": {
+          "kind": "过渡",
+          "hex": "#96E7A7",
+          "oklch": [
+            0.86,
+            0.12,
+            150
+          ],
+          "hsv": [
+            35,
+            91
+          ],
+          "highSaturation": false
+        },
+        "水体→水晶": {
+          "kind": "过渡",
+          "hex": "#37A8EC",
+          "oklch": [
+            0.7,
+            0.14,
+            240
+          ],
+          "hsv": [
+            77,
+            93
+          ],
+          "highSaturation": false
+        },
+        "窗光浅色": {
+          "kind": "过渡",
+          "hex": "#FFE1A5",
+          "oklch": [
+            0.92,
+            0.083,
+            84
+          ],
+          "hsv": [
+            35,
+            100
+          ],
+          "highSaturation": false
+        }
+      },
+      "swatches": [
+        [
+          "#F4EEE0",
+          "#4E3F31",
+          "#E2DDD5",
+          "#00CC5F"
+        ],
+        [
+          "#5CB8DA",
+          "#0A82FF",
+          "#FFC84C",
+          "#CABBA5"
+        ],
+        [
+          "#FAF6EE",
+          "#96E7A7",
+          "#37A8EC",
+          "#FFE1A5"
+        ]
+      ]
+    },
+    {
+      "key": "03-vivid-illustration",
+      "title": "方案 03 · 明快插画",
+      "colors": {
+        "纸底": {
+          "kind": "调整",
+          "hex": "#F1DFBC",
+          "oklch": [
+            0.91,
+            0.05,
+            84
+          ],
+          "hsv": [
+            22,
+            95
+          ],
+          "highSaturation": false
+        },
+        "线稿": {
+          "kind": "调整",
+          "hex": "#3E2815",
+          "oklch": [
+            0.3,
+            0.045,
+            60
+          ],
+          "hsv": [
+            66,
+            24
+          ],
+          "highSaturation": false
+        },
+        "墙面": {
+          "kind": "调整",
+          "hex": "#D8CCB8",
+          "oklch": [
+            0.85,
+            0.03,
+            80
+          ],
+          "hsv": [
+            15,
+            85
+          ],
+          "highSaturation": false
+        },
+        "植被": {
+          "kind": "调整",
+          "hex": "#00D155",
+          "oklch": [
+            0.75,
+            0.217,
+            148
+          ],
+          "hsv": [
+            100,
+            82
+          ],
+          "highSaturation": true
+        },
+        "水体": {
+          "kind": "调整",
+          "hex": "#02A9F7",
+          "oklch": [
+            0.7,
+            0.16,
+            240
+          ],
+          "hsv": [
+            99,
+            97
+          ],
+          "highSaturation": true
+        },
+        "水晶": {
+          "kind": "调整",
+          "hex": "#2380FF",
+          "oklch": [
+            0.62,
+            0.207,
+            258
+          ],
+          "hsv": [
+            86,
+            100
+          ],
+          "highSaturation": true
+        },
+        "窗光": {
+          "kind": "调整",
+          "hex": "#FFB410",
+          "oklch": [
+            0.82,
+            0.169,
+            78
+          ],
+          "hsv": [
+            94,
+            100
+          ],
+          "highSaturation": true
+        },
+        "道路": {
+          "kind": "调整",
+          "hex": "#B49A75",
+          "oklch": [
+            0.7,
+            0.06,
+            76
+          ],
+          "hsv": [
+            35,
+            71
+          ],
+          "highSaturation": false
+        },
+        "植被高光": {
+          "kind": "过渡",
+          "hex": "#93E9A0",
+          "oklch": [
+            0.86,
+            0.13,
+            148
+          ],
+          "hsv": [
+            37,
+            91
+          ],
+          "highSaturation": false
+        },
+        "水体高光": {
+          "kind": "过渡",
+          "hex": "#8FD5FD",
+          "oklch": [
+            0.84,
+            0.09,
+            235
+          ],
+          "hsv": [
+            43,
+            99
+          ],
+          "highSaturation": false
+        },
+        "窗光高光": {
+          "kind": "过渡",
+          "hex": "#FFD896",
+          "oklch": [
+            0.9,
+            0.094,
+            80
+          ],
+          "hsv": [
+            41,
+            100
+          ],
+          "highSaturation": false
+        },
+        "道路高光": {
+          "kind": "过渡",
+          "hex": "#D5C1A4",
+          "oklch": [
+            0.82,
+            0.045,
+            76
+          ],
+          "hsv": [
+            23,
+            84
+          ],
+          "highSaturation": false
+        }
+      },
+      "swatches": [
+        [
+          "#F1DFBC",
+          "#3E2815",
+          "#D8CCB8",
+          "#00D155"
+        ],
+        [
+          "#02A9F7",
+          "#2380FF",
+          "#FFB410",
+          "#B49A75"
+        ],
+        [
+          "#93E9A0",
+          "#8FD5FD",
+          "#FFD896",
+          "#D5C1A4"
+        ]
+      ]
+    },
+    {
+      "key": "04-misty-muted",
+      "title": "方案 04 · 雾感灰调",
+      "colors": {
+        "纸底": {
+          "kind": "调整",
+          "hex": "#EAE7E2",
+          "oklch": [
+            0.93,
+            0.008,
+            85
+          ],
+          "hsv": [
+            3,
+            92
+          ],
+          "highSaturation": false
+        },
+        "线稿": {
+          "kind": "调整",
+          "hex": "#2D2823",
+          "oklch": [
+            0.28,
+            0.012,
+            66
+          ],
+          "hsv": [
+            22,
+            18
+          ],
+          "highSaturation": false
+        },
+        "墙面": {
+          "kind": "调整",
+          "hex": "#D4D0CB",
+          "oklch": [
+            0.86,
+            0.008,
+            80
+          ],
+          "hsv": [
+            4,
+            83
+          ],
+          "highSaturation": false
+        },
+        "植被": {
+          "kind": "调整",
+          "hex": "#879F95",
+          "oklch": [
+            0.68,
+            0.03,
+            168
+          ],
+          "hsv": [
+            15,
+            62
+          ],
+          "highSaturation": false
+        },
+        "水体": {
+          "kind": "调整",
+          "hex": "#159FF9",
+          "oklch": [
+            0.68,
+            0.17,
+            246
+          ],
+          "hsv": [
+            92,
+            98
+          ],
+          "highSaturation": true
+        },
+        "水晶": {
+          "kind": "调整",
+          "hex": "#749DC1",
+          "oklch": [
+            0.68,
+            0.07,
+            245
+          ],
+          "hsv": [
+            40,
+            76
+          ],
+          "highSaturation": false
+        },
+        "窗光": {
+          "kind": "调整",
+          "hex": "#FDB500",
+          "oklch": [
+            0.82,
+            0.17,
+            80
+          ],
+          "hsv": [
+            100,
+            99
+          ],
+          "highSaturation": true
+        },
+        "道路": {
+          "kind": "调整",
+          "hex": "#A49D94",
+          "oklch": [
+            0.7,
+            0.015,
+            78
+          ],
+          "hsv": [
+            10,
+            64
+          ],
+          "highSaturation": false
+        },
+        "纸底灰": {
+          "kind": "过渡",
+          "hex": "#F3F2EE",
+          "oklch": [
+            0.96,
+            0.005,
+            85
+          ],
+          "hsv": [
+            2,
+            95
+          ],
+          "highSaturation": false
+        },
+        "墙面灰": {
+          "kind": "过渡",
+          "hex": "#BBB7B0",
+          "oklch": [
+            0.78,
+            0.01,
+            80
+          ],
+          "hsv": [
+            6,
+            73
+          ],
+          "highSaturation": false
+        },
+        "植被灰": {
+          "kind": "过渡",
+          "hex": "#A3B6AE",
+          "oklch": [
+            0.76,
+            0.025,
+            168
+          ],
+          "hsv": [
+            10,
+            71
+          ],
+          "highSaturation": false
+        },
+        "水体浅色": {
+          "kind": "过渡",
+          "hex": "#9BD2FA",
+          "oklch": [
+            0.84,
+            0.08,
+            240
+          ],
+          "hsv": [
+            38,
+            98
+          ],
+          "highSaturation": false
+        }
+      },
+      "swatches": [
+        [
+          "#EAE7E2",
+          "#2D2823",
+          "#D4D0CB",
+          "#879F95"
+        ],
+        [
+          "#159FF9",
+          "#749DC1",
+          "#FDB500",
+          "#A49D94"
+        ],
+        [
+          "#F3F2EE",
+          "#BBB7B0",
+          "#A3B6AE",
+          "#9BD2FA"
+        ]
+      ]
+    },
+    {
+      "key": "05-warm-dusk",
+      "title": "方案 05 · 暖金暮色",
+      "colors": {
+        "纸底": {
+          "kind": "调整",
+          "hex": "#DDBF91",
+          "oklch": [
+            0.82,
+            0.07,
+            78
+          ],
+          "hsv": [
+            34,
+            87
+          ],
+          "highSaturation": false
+        },
+        "线稿": {
+          "kind": "调整",
+          "hex": "#291508",
+          "oklch": [
+            0.22,
+            0.04,
+            52
+          ],
+          "hsv": [
+            80,
+            16
+          ],
+          "highSaturation": false
+        },
+        "墙面": {
+          "kind": "调整",
+          "hex": "#B4A189",
+          "oklch": [
+            0.72,
+            0.04,
+            74
+          ],
+          "hsv": [
+            24,
+            71
+          ],
+          "highSaturation": false
+        },
+        "植被": {
+          "kind": "调整",
+          "hex": "#6DA600",
+          "oklch": [
+            0.66,
+            0.178,
+            130
+          ],
+          "hsv": [
+            100,
+            65
+          ],
+          "highSaturation": true
+        },
+        "水体": {
+          "kind": "调整",
+          "hex": "#3E6980",
+          "oklch": [
+            0.5,
+            0.06,
+            232
+          ],
+          "hsv": [
+            52,
+            50
+          ],
+          "highSaturation": false
+        },
+        "水晶": {
+          "kind": "调整",
+          "hex": "#286CAB",
+          "oklch": [
+            0.52,
+            0.12,
+            250
+          ],
+          "hsv": [
+            77,
+            67
+          ],
+          "highSaturation": false
+        },
+        "窗光": {
+          "kind": "调整",
+          "hex": "#FBA100",
+          "oklch": [
+            0.78,
+            0.169,
+            70
+          ],
+          "hsv": [
+            100,
+            98
+          ],
+          "highSaturation": true
+        },
+        "道路": {
+          "kind": "调整",
+          "hex": "#95734B",
+          "oklch": [
+            0.58,
+            0.07,
+            70
+          ],
+          "hsv": [
+            50,
+            58
+          ],
+          "highSaturation": false
+        },
+        "金棕": {
+          "kind": "过渡",
+          "hex": "#80521E",
+          "oklch": [
+            0.48,
+            0.09,
+            66
+          ],
+          "hsv": [
+            77,
+            50
+          ],
+          "highSaturation": false
+        },
+        "深橄榄": {
+          "kind": "过渡",
+          "hex": "#3F561A",
+          "oklch": [
+            0.42,
+            0.09,
+            128
+          ],
+          "hsv": [
+            70,
+            34
+          ],
+          "highSaturation": false
+        },
+        "暮蓝": {
+          "kind": "过渡",
+          "hex": "#1D456B",
+          "oklch": [
+            0.38,
+            0.08,
+            250
+          ],
+          "hsv": [
+            73,
+            42
+          ],
+          "highSaturation": false
+        },
+        "暖灰": {
+          "kind": "过渡",
+          "hex": "#A39684",
+          "oklch": [
+            0.68,
+            0.03,
+            76
+          ],
+          "hsv": [
+            19,
+            64
+          ],
+          "highSaturation": false
+        }
+      },
+      "swatches": [
+        [
+          "#DDBF91",
+          "#291508",
+          "#B4A189",
+          "#6DA600"
+        ],
+        [
+          "#3E6980",
+          "#286CAB",
+          "#FBA100",
+          "#95734B"
+        ],
+        [
+          "#80521E",
+          "#3F561A",
+          "#1D456B",
+          "#A39684"
+        ]
+      ]
+    }
+  ]
+}

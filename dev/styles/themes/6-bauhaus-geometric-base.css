@@ -1,0 +1,201 @@
+/* ==========================================================================
+   主题 6 · 包豪斯几何 Bauhaus Geometric
+   --------------------------------------------------------------------------
+   色彩出处（huashu-design/assets/style-specimens/web/10-bauhaus-geometric）：
+     底   #F4F1EA  实测覆盖率 40.9% ｜ CSS 源 body{background:#F4F1EA}
+     红   #E63946  CSS 源 .R ｜ 实测 #E53945 6.27%
+     黄   #FFB703  CSS 源 .Y ｜ 实测 #FFB704 7.85%
+     蓝   #0077B6  CSS 源 .B ｜ 实测 #0078B7 7.06%
+     墨   #111111  CSS 源 body{color:#111}
+     次   #444444  CSS 源 .row small
+   注意：三原色是「大色块构成」用的，本页只有相册区是内容区，
+     所以红黄蓝只出现在眉标、主按钮、卡片序号这类小面积构件上，
+     不铺满版（样张的 3×3 色块网格是插画位，不是内容区）。
+   排印出处（references/typography.md）：
+     样张 h1 用 88px Noto Sans SC 900 + letter-spacing:-.03em。
+     中文 display 巨字按 4.5 收在 -0.02em（不照搬 -0.03em）。
+     样张的 Poppins / Manrope 不引入——本主题只用 Noto Sans SC。
+   论证：三原色 + 几何构成是「把复杂事情讲简单」的设计语言，
+     校园地图本身是理性的空间信息，用这套语言讲「哪里发生了什么」很贴。
+     几何装饰只放在不挡内容的边缘：眉标前的圆点、标题下的色条。
+   ========================================================================== */
+
+:root {
+  --t-page: #f4f1ea;
+  --t-page-2: #ffffff;
+  --t-ink: #111111;
+  --t-ink-2: #222222;
+  --t-muted: #444444;
+  --t-rule: #111111;
+  --t-rule-2: rgba(17, 17, 17, 0.16);
+  --t-rule-w: 2px;
+  --t-header-rule: 2px solid #111111;
+
+  --t-accent: #e63946;
+  --t-accent-ink: #ffffff;
+  --t-accent-hover: #cf2f3c;
+  --t-accent-2: #0077b6;
+  --t-accent-3: #ffb703;
+  --t-danger: #e63946;
+  --t-danger-rule: #111111;
+  --t-link: #0077b6;
+
+  --t-btn-border: #111111;
+  --t-btn-dark-bg: #111111;
+  --t-btn-dark-ink: #f4f1ea;
+  --t-btn-dark-bg-hover: #333333;
+  --t-btn-ghost-bg: transparent;
+  --t-btn-ghost-bg-hover: rgba(17, 17, 17, 0.06);
+  --t-hover-bg: rgba(17, 17, 17, 0.05);
+
+  /* 几何感：按钮和卡片锐角，弹窗给一点软度 */
+  --t-r-btn: 0;
+  --t-r-card: 0;
+  --t-r-dialog: 0;
+  --t-r-input: 0;
+  --t-r-chip: 0;
+  --t-r-badge: 0;
+  --t-frame-radius: 0;
+
+  /* 包豪斯：全黑体，靠 900 压 500 的字重反差与几何色块构成 */
+  --t-display: var(--t-cjk-sans);
+  --t-body: var(--t-cjk-sans);
+  --t-ui: var(--t-cjk-sans);
+  --t-mono: var(--t-cjk-sans);
+  --t-display-w: 900;
+  --t-display-ls: -0.02em;
+  --t-display-lh: 1.14;
+  --t-body-w: 500;
+  --t-eyebrow-size: 13px;
+  --t-eyebrow-ls: 0.18em;
+  --t-eyebrow-w: 600;
+  --t-brand-ls: 0;
+  --t-brand-w: 800;
+  --t-nav-size: 14px;
+  --t-nav-ls: 0.02em;
+  --t-desc-lh: 1.7;
+
+  --t-albums-x: 3%;
+  --t-albums-y: 76px;
+  --t-h2-size: clamp(32px, 3.6vw, 54px);
+  --t-h2-w: 900;
+  --t-h2-ls: -0.02em;
+  --t-link-size: 14px;
+  --t-browse-head-rule: 2px solid #111111;
+  --t-browse-title-size: 14px;
+  --t-browse-title-w: 700;
+  --t-browse-title-ls: 0.12em;
+  --t-grid-cols: repeat(auto-fill, minmax(210px, 1fr));
+  --t-grid-gap: 36px 26px;
+  --t-grid-margin: 30px;
+  --t-card-ratio: 4 / 3;
+  --t-card-pad: 14px 0 0;
+  --t-card-title-size: 16px;
+  --t-card-title-w: 700;
+  --t-card-title-ls: 0;
+  --t-card-meta-size: 11px;
+  --t-card-meta-ls: 0.1em;
+  --t-card-text-size: 13px;
+  --t-card-text-lh: 1.8;
+
+  --t-dialog-bg: #f4f1ea;
+  --t-dialog-shadow: 10px 10px 0 #111111;
+  --t-backdrop: rgba(244, 241, 234, 0.8);
+  --t-foot-bg: #ffffff;
+  --t-input-bg: #ffffff;
+  --t-input-bg-focus: #ffffff;
+  --t-placeholder: #888888;
+  --t-remove-bg: #111111;
+  --t-remove-ink: #f4f1ea;
+  --t-toast-bg: #111111;
+  --t-toast-ink: #f4f1ea;
+
+  --t-pin: #e63946;
+  --t-pin-stroke: #f4f1ea;
+  --t-pin-dot: #f4f1ea;
+
+  --t-card-img-filter: saturate(1);
+  --t-card-img-filter-hover: saturate(1);
+}
+
+/* ---- 几何装饰：全部放在不挡内容的边缘 ------------------------------------ */
+
+/* 眉标前一个红圆点（样张 .tag i 的做法：14px 圆 + 0.18em 字距） */
+body .mh-app-eyebrow { display: flex; align-items: center; gap: 10px; color: var(--t-ink); }
+body .mh-app-eyebrow::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--t-accent);
+  flex: none;
+}
+
+/* 标题里「每一步」用蓝色，样张 h1 span{color:#0077B6} 的做法 */
+body .mh-app-intro h1 em { font-style: normal; color: var(--t-accent-2); }
+
+/* 标题下的黑条 + 末端一段黄，样张 .bar 的做法（14px 黑条，右端 90px 黄块）
+   色条占 description 上方 17px 到 9px，所以 description 留 30px 上边距，
+   色条才不会压到标题第二行（h1 底边在 -30px 处）。 */
+body .mh-app-description { position: relative; margin-top: 30px; }
+body .mh-app-description::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -17px;
+  width: 180px;
+  height: 8px;
+  background: linear-gradient(90deg, #111111 0 120px, var(--t-accent-3) 120px 100%);
+}
+
+/* 按钮：方角 + 2px 黑边 + 硬投影，按下时位移消影 */
+body .mh-app-button { border-width: 2px; font-weight: 700; box-shadow: 4px 4px 0 #111111; }
+body .mh-app-button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #111111; }
+body .mh-app-button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #111111; }
+body .mh-app-button-dark { background: var(--t-accent); color: #ffffff; border-color: #111111; }
+body .mh-app-button-dark:hover { background: var(--t-accent-hover); }
+body .mh-app-button-light { background: #ffffff; border-color: #111111; }
+
+/* 「开始记录」：黄底黑字方块 */
+body .mh-app-start {
+  background: var(--t-accent-3);
+  border: 2px solid #111111;
+  color: #111111;
+  font-weight: 700;
+  border-radius: 0;
+}
+
+/* 相册区标题：标题下 2px 黑线，右上角「回到地图」用蓝色 */
+body .mh-app-albums-heading { padding-bottom: 18px; border-bottom: 2px solid #111111; }
+body .mh-app-albums-heading a { color: var(--t-accent-2); font-weight: 700; }
+
+/* 卡片：封面加 2px 黑边，标题下的小圆点做序号感（样张 .row .g 的三色几何） */
+body .mh-card img { border: 2px solid #111111; }
+body .mh-card-title { display: flex; align-items: center; gap: 9px; }
+body .mh-card-title::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--t-accent);
+  flex: none;
+}
+body .mh-card:nth-child(3n+2) .mh-card-title::before { background: var(--t-accent-2); border-radius: 50%; }
+body .mh-card:nth-child(3n) .mh-card-title::before {
+  background: var(--t-accent-3);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+/* 相册模块的按钮与输入：统一 2px 黑边 + 方角 */
+body .mh-btn { border-width: 2px; border-color: #111111; color: #111111; font-weight: 700; }
+body .mh-btn:hover { background: #111111; color: #f4f1ea; border-color: #111111; }
+body .mh-btn-primary { background: var(--t-accent); color: #ffffff; border-color: #111111; }
+body .mh-btn-primary:hover { background: #111111; color: #f4f1ea; }
+body .mh-btn-danger { color: var(--t-accent); border-color: #111111; }
+body .mh-btn-danger:hover { background: var(--t-accent); color: #ffffff; border-color: #111111; }
+body .mh-icon-btn { border-width: 2px; border-color: #111111; color: #111111; }
+body .mh-dialog { border: 2px solid #111111; }
+body .mh-dialog-foot { border-top: 2px solid #111111; }
+body .mh-input, body .mh-textarea { border-width: 2px; border-color: #111111; }
+body .mh-chip { border-width: 2px; border-color: #111111; }
+body .mh-media-tile { border-width: 2px; border-color: #111111; }
+body .mh-toast { border: 2px solid #111111; }

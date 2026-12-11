@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyHUST · 音效候选试听</title>
+    <style>
+      :root {
+        --t-cjk-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+        --t-cjk-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --ink: #21223e;
+        --paper: #f4ede3;
+        --line: rgba(33, 34, 62, 0.14);
+        --accent: #507ab6;
+        --muted: rgba(33, 34, 62, 0.62);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--t-cjk-sans);
+        line-height: 1.6;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 28px 96px; }
+      h1 { font-family: var(--t-cjk-serif); font-size: 34px; margin: 0 0 8px; letter-spacing: 0.02em; }
+      .lede { color: var(--muted); margin: 0 0 40px; max-width: 68ch; }
+      h2 {
+        font-family: var(--t-cjk-serif);
+        font-size: 22px;
+        margin: 48px 0 6px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+      h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+      .hint { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+      .grid { display: grid; gap: 14px; }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 16px;
+        align-items: center;
+      }
+      .card.pick { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(80, 122, 182, 0.18); }
+      .title { font-weight: 600; font-size: 16px; }
+      .title small { font-weight: 400; color: var(--muted); font-size: 13px; margin-left: 8px; }
+      .meta { color: var(--muted); font-size: 13px; grid-column: 1 / -1; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+      .chip {
+        font-size: 12px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        background: rgba(80, 122, 182, 0.1);
+        color: #2d4162;
+      }
+      .chip.warn { background: rgba(211, 149, 190, 0.22); color: #7a3562; }
+      .chip.good { background: rgba(186, 220, 203, 0.55); color: #1f4a3a; }
+      audio { width: 300px; height: 36px; }
+      @media (max-width: 720px) {
+        .card { grid-template-columns: 1fr; }
+        audio { width: 100%; }
+      }
+      table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; border-radius: 14px; overflow: hidden; }
+      th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+      th { font-weight: 600; background: rgba(33, 34, 62, 0.04); }
+      tr:last-child td { border-bottom: 0; }
+      .note { background: rgba(255, 183, 1, 0.14); border-radius: 12px; padding: 14px 18px; font-size: 14px; margin: 20px 0 0; }
+      code { background: rgba(33, 34, 62, 0.07); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>音效候选试听</h1>
+      <p class="lede">
+        背景音来自 Chrome 书签「其他书签 › UI › sound」里的 Mixkit，点击音效来自本地 ASStudy 的 <code>ui/workbench/assets/sounds/</code>（只读复制，原目录未改动）。下面每条都能直接点播放。
+      </p>
+
+      <h2>一、背景音候选（轻快活泼 / 青春）</h2>
+      <p class="hint">按「轻快度」排序。速度与频段是本机实测值，标签来自 Mixkit 官方分类。</p>
+      <div class="grid" id="bgm"></div>
+
+      <h2>二、点击类音效（已复制到 public/sounds/）</h2>
+      <p class="hint">全部 CC0，来自 sfxmint。时长为实测有效发声长度（去掉尾部静音）。</p>
+      <div class="grid" id="sfx"></div>
+
+      <h2>三、实测数据</h2>
+      <table id="table">
+        <thead>
+          <tr><th>文件</th><th>有效时长</th><th>峰值</th><th>主频</th><th>听感定位</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <p class="note">
+        背景音目前只在 <code>dev/audio-candidates/</code> 里试听，选定后我再压缩并放进 <code>public/</code>。Mixkit 的 Stock Music Free License 允许网站、播客、社交媒体与在线广告使用，无需署名。
+      </p>
+    </div>
+
+    <script type="module">
+      const bgm = [
+        { id: '158', name: 'Happy Times', artist: 'Alejandro Magaña', genre: 'Pop', dur: '1:40', bpm: 117,
+          moods: ['carefree', 'uplifting', 'relaxed'], inst: ['acoustic-guitar', 'bass', 'drums'],
+          note: '开头 0.5 秒即达 -9.7 dB，无淡入，最适合网页直接播放；吉他 + 鼓的明亮流行编配。', pick: true },
+        { id: '942', name: 'Be Happy', artist: 'Michael Ramir C.', genre: 'Synthpop', dur: '1:37', bpm: 117,
+          moods: ['happy'], inst: ['bass', 'drums'],
+          note: '合成器流行，节拍清晰，结尾衰减干净，循环接缝最容易处理。', pick: true },
+        { id: '91', name: "Summer's Here", artist: 'Ahjay Stelino', genre: 'Folk Pop', dur: '1:36', bpm: 152,
+          moods: ['happy', 'cheerful', 'carefree', 'hopeful', 'lighthearted'], inst: ['acoustic-guitar', 'double-bass', 'drums'],
+          note: '官方情绪标签最齐全的一首，校园感最强；速度偏快（152 BPM）。', pick: true },
+        { id: '1142', name: 'Gummies', artist: 'Michael Ramir C.', genre: 'Synthpop', dur: '1:40', bpm: 117,
+          moods: ['playful', 'driving', 'humorous'], inst: ['banjo', 'bass', 'drums'],
+          note: '俏皮跳跃，但带「humorous」标签，玩笑感偏重。' },
+        { id: '953', name: 'Feel Alive', artist: 'Michael Ramir C.', genre: 'Soul', dur: '1:46', bpm: 152,
+          moods: ['happy', 'cheerful', 'fun', 'carefree'], inst: ['bass', 'bells', 'brass'],
+          note: '铜管 + 铃音的律动放克，整体响度偏低（-19 dB），需提音量。' },
+        { id: '532', name: 'A Happy Child', artist: 'Diego Nava', genre: 'Folk Pop', dur: '1:52', bpm: 89,
+          moods: ['happy', 'cheerful', 'friendly', 'hopeful', 'carefree'], inst: ['acoustic-guitar', 'bells', 'double-bass'],
+          note: '偏慢偏暖（89 BPM），更像午后散步而非活泼。' },
+        { id: '821', name: 'At the Playhouse', artist: 'Michael Ramir C.', genre: 'Pop', dur: '1:31', bpm: 144,
+          moods: ['happy', 'carefree', 'uplifting'], inst: ['acoustic-guitar', 'bells', 'double-bass'],
+          note: '铃音点缀的流行，短小精悍；节拍自相关强度偏低，律动不算突出。' },
+        { id: '780', name: 'Okay', artist: 'Michael Ramir C.', genre: 'Ska', dur: '2:00', bpm: 152,
+          moods: ['happy', 'playful', 'friendly', 'carefree'], inst: ['acoustic-guitar', 'bass', 'drums'],
+          note: '斯卡反拍，节奏感强，但结尾未衰减（最后 0.5 秒仍 -13.7 dB），循环需手工处理。' },
+      ];
+
+      const sfx = [
+        { f: 'ui-click-66', eff: '0.02 秒', peak: '-4.5 dB', freq: '约 6.9 kHz', use: '最干脆的短促点击，适合按钮按下', pick: true },
+        { f: 'ui-click-46', eff: '0.03 秒', peak: '-2.9 dB', freq: '约 1 kHz + 10 kHz', use: '带一点木质低频的点击，适合关闭 / 取消' },
+        { f: 'ui-click-77', eff: '0.12 秒', peak: '+0.6 dB', freq: '约 6.1 kHz', use: '略长的清脆点击，峰值已接近满幅，需降音量' },
+        { f: 'ui-toggle-61', eff: '0.02 秒', peak: '-0.1 dB', freq: '约 0.9 kHz + 2.6 kHz', use: '拨动开关的「开」' },
+        { f: 'ui-toggle-42', eff: '0.10 秒', peak: '-2.5 dB', freq: '约 0.5–0.9 kHz', use: '拨动开关的「关」，比 61 低沉' },
+        { f: 'ui-click-44', eff: '0.21 秒', peak: '-1.8 dB', freq: '约 2.6 kHz', use: '带余韵的点击，适合发送 / 提交' },
+        { f: 'ui-click-36', eff: '0.62 秒', peak: '-3.1 dB', freq: '约 2.9 kHz', use: '较长的提示音，适合进入地图展开' },
+        { f: 'ui-chime-68', eff: '0.39 秒', peak: '-4.6 dB', freq: '约 1.9 kHz', use: '打开相册 / 弹窗出现的提示音', pick: true },
+        { f: 'ui-chime-111', eff: '0.28 秒', peak: '-2.7 dB', freq: '约 1.1 kHz + 13 kHz', use: '完成 / 成功的双层铃音' },
+        { f: 'paper-fabric-page-turn-60', eff: '0.34 秒', peak: '-5.9 dB', freq: '约 0.7–1 kHz', use: '纸页翻动，适合翻页或相册切换' },
+      ];
+
+      const moodCn = {
+        happy: '愉快', cheerful: '欢快', carefree: '无拘无束', uplifting: '上扬',
+        relaxed: '放松', playful: '俏皮', driving: '推进感', humorous: '诙谐',
+        hopeful: '充满希望', lighthearted: '轻松', friendly: '亲切', fun: '有趣',
+      };
+      const instCn = {
+        'acoustic-guitar': '木吉他', bass: '贝斯', drums: '鼓', 'double-bass': '低音提琴',
+        bells: '铃音', brass: '铜管', banjo: '班卓琴',
+      };
+
+      const bgmEl = document.getElementById('bgm');
+      bgm.forEach((t) => {
+        const card = document.createElement('div');
+        card.className = 'card' + (t.pick ? ' pick' : '');
+        card.innerHTML = `
+          <div>
+            <div class="title">${t.name}<small>${t.artist} · ${t.genre} · ${t.dur} · 约 ${t.bpm} BPM</small></div>
+            <div class="chips">
+              ${t.moods.map((m) => `<span class="chip good">${moodCn[m] || m}</span>`).join('')}
+              ${t.inst.map((i) => `<span class="chip">${instCn[i] || i}</span>`).join('')}
+              ${t.pick ? '<span class="chip warn">重点候选</span>' : ''}
+            </div>
+          </div>
+          <audio controls preload="none" src="./${t.id}.mp3"></audio>
+          <div class="meta">${t.note}</div>
+        `;
+        bgmEl.appendChild(card);
+      });
+
+      const sfxEl = document.getElementById('sfx');
+      sfx.forEach((s) => {
+        const card = document.createElement('div');
+        card.className = 'card' + (s.pick ? ' pick' : '');
+        card.innerHTML = `
+          <div>
+            <div class="title">${s.f}<small>${s.eff} · 峰值 ${s.peak}</small></div>
+            <div class="meta">${s.use}</div>
+          </div>
+          <audio controls preload="none" src="../../public/sounds/${s.f}.mp3"></audio>
+        `;
+        sfxEl.appendChild(card);
+      });
+
+      const tbody = document.querySelector('#table tbody');
+      sfx.forEach((s) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><code>${s.f}.mp3</code></td><td>${s.eff}</td><td>${s.peak}</td><td>${s.freq}</td><td>${s.use}</td>`;
+        tbody.appendChild(tr);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+/* ==========================================================================
+   背景音乐开关
+   --------------------------------------------------------------------------
+   图标由 music-toggle.js 内联 Lucide 路径（ISC 授权），这里只管外观，
+   以及「正在播放 / 静音」两个图标之间的切换。
+
+   颜色优先读主题变量 --t-*（dev/graft 预览页加载了主题桥接层），
+   没有再退回外壳的 --mh-*，所以正式骨架页不加载主题也能直接用。
+   ========================================================================== */
+
+.mh-app-music-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: var(--t-rule-w, 1px) solid var(--t-rule, var(--mh-line, rgba(255, 255, 255, 0.14)));
+  border-radius: var(--t-r-btn, 999px);
+  background: var(--t-page, var(--mh-surface, #242526));
+  color: var(--t-ink, var(--mh-text, #f0f0ed));
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* 悬停翻成强调色：主题 6 下是红底白字，与相册区的图标按钮同一套语言 */
+.mh-app-music-toggle:hover {
+  background: var(--t-accent, var(--mh-accent, #e0d5bb));
+  color: var(--t-accent-ink, var(--mh-stage, #111213));
+}
+
+/* 图标尺寸与线宽显式写死，不继承外壳：正式骨架页的外壳有一条
+   `button svg { width: 20px; height: 20px; stroke-width: 1.5 }`，
+   会把 Lucide 的 2 改成 1.5，图标会显得发虚走形。
+   两级类选择器（0,2,0）远高于外壳的 (0,0,2)，压得住。 */
+.mh-app-music-toggle .mh-app-music-icon { display: none; width: 20px; height: 20px; stroke-width: 2; }
+.mh-app-music-toggle.is-playing .mh-app-music-icon.is-on,
+.mh-app-music-toggle:not(.is-playing) .mh-app-music-icon.is-off { display: block; }
+
+/* ≤1100px 时页头右侧那句说明被隐藏，按钮补上左边距贴到最右 */
+@media (max-width: 1100px) {
+  .mh-app-header .mh-app-music-toggle { margin-left: auto; }
+}

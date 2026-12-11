@@ -4,3 +4,11 @@ dist/
 .impeccable/
 .workbuddy/
 dev/shots/
+
+# 视频源文件超过 100MB，GitHub 拒绝推送（用户 2026-12-12 决定暂不提交）
+public/videos/myhust-campus-panorama-loop.mp4
+public/videos/myhust-campus-cutout.webm
+
+# Python 缓存
+__pycache__/
+*.pyc

@@ -32,8 +32,8 @@ svg { display: block; }
 
 /* ---- 页头：吸顶不动。面板升进页头区域时由 main.js 同步淡出，地图滚出后重新出现 ---- */
 .mh-app-header { position: sticky; top: 0; z-index: 30; height: var(--mh-header-h); padding: 0 3%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--mh-paper); will-change: opacity, transform; }
-.mh-app-brand { display: inline-flex; align-items: center; gap: 9px; width: max-content; font-size: clamp(15px, 1.25vw, 20px); font-weight: 500; letter-spacing: -.04em; }
-.mh-app-brand svg { width: 31px; height: 28px; fill: var(--mh-ink); stroke: var(--mh-ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+/* 品牌区只有文字，没有图标 */
+.mh-app-brand { display: inline-flex; align-items: center; width: max-content; font-size: clamp(15px, 1.25vw, 20px); font-weight: 500; letter-spacing: -.04em; }
 .mh-app-nav { display: flex; align-items: center; gap: clamp(25px, 3.2vw, 50px); }
 .mh-app-nav a { font-size: clamp(12px, .85vw, 14px); }
 .mh-app-nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
