@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c4c6c0" />
+    <meta name="description" content="MyHUST 校园记忆地图相册：把照片、声音和留言记在它发生的地方。" />
+    <title>MyHUST · 校园记忆地图</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-CpvOXX36.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzjBgDg7.css">
+  </head>
+  <body>
+    <a class="mh-app-skip" href="#main">跳到主要内容</a>
+    <div class="mh-app-page">
+      <header class="mh-app-header">
+        <a class="mh-app-brand" href="#map-section" aria-label="MyHUST 首页">
+          <span>MyHUST</span>
+        </a>
+    <div class="mh-app-nav" aria-hidden="true"></div>
+    <div class="mh-app-header-end" style="justify-self:end;display:flex;align-items:center;gap:12px">
+    <a class="mh-app-start" id="start-record" href="#map-section">开始记录 <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="mh-app-hero" id="map-section" aria-labelledby="hero-title">
+    <div class="mh-app-stage">
+            <div class="mh-app-stage-sticky">
+    <div class="mh-app-map-layer" id="map-layer">
+                <div class="mh-app-map-mount" id="map-container" aria-busy="true"><p class="mh-app-map-status" role="status">正在载入地图…</p></div>
+                <div class="mh-app-map-caption">
+                  <span class="mh-app-map-credit">底图与地名参考 华中科技大学校园地图 · 武汉市主校区规划公开图 · © OpenStreetMap contributors · Mapzen Terrain Tiles</span>
+                  <button class="mh-app-map-expand" id="map-expand" type="button">展开全屏 <span aria-hidden="true">↗</span></button>
+                </div>
+              </div>
+    <div class="mh-app-map-cover" id="map-cover" aria-hidden="true">
+    <div class="mh-app-cover-glass">
+                  <video
+                    class="mh-app-cover-video"
+                    src="./videos/myhust-campus-frosted.mp4"
+                    poster="./videos/myhust-campus-frosted-poster.jpg"
+                    autoplay muted loop playsinline preload="auto"
+                  ></video>
+                </div>
+    <div class="mh-app-cover-sharp">
+                  <video
+                    class="mh-app-cover-sharp-video"
+                    src="./videos/myhust-campus-cutout.webm"
+                    poster="./videos/myhust-campus-cutout-poster.png"
+                    autoplay muted loop playsinline preload="auto"
+                  ></video>
+                </div>
+              </div>
+              <div class="mh-app-map-cover-side is-left" id="map-cover-left" aria-hidden="true"></div>
+              <div class="mh-app-map-cover-side is-right" id="map-cover-right" aria-hidden="true"></div>
+              <div class="mh-app-map-corner is-left" id="map-corner-left" aria-hidden="true"></div>
+              <div class="mh-app-map-corner is-right" id="map-corner-right" aria-hidden="true"></div>
+    <div class="mh-app-intro" id="intro">
+                <p class="mh-app-eyebrow">华中科技大学 · 校园记忆地图</p>
+                <h1 id="hero-title">把在华科走过的<em>每一步</em>，<br />留在地图上。</h1>
+                <p class="mh-app-description">每一张照片、每一段声音、每一句留言，都记在它发生的地方。回到地图，让你的校园故事重新展开。</p>
+                <div class="mh-app-actions">
+                  <button class="mh-app-button mh-app-button-dark" id="explore-map" type="button">探索地图 <span aria-hidden="true">↗</span></button>
+                  <a class="mh-app-button mh-app-button-light" href="#albums">浏览相册 <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="mh-app-albums" id="albums" aria-labelledby="albums-title">
+          <div class="mh-app-albums-heading"><h2 id="albums-title">与回忆重逢</h2><a href="#map-section">回到地图 ↑</a></div>
+          <div id="browse-container" class="mh-app-browse-mount"><p>正在载入相册…</p></div>
+    <div class="mh-album-word" aria-hidden="true">拾光</div>
+    <div class="mh-album-timeline" id="album-timeline" aria-hidden="true"></div>
+        </section>
+      </main>
+    </div>
+    <div class="mh-app-map-overlay" id="map-overlay" hidden>
+      <button class="mh-app-map-back" id="map-back" type="button">返回页面 <span aria-hidden="true">↓</span></button>
+    </div>
+    <div class="mh-app-modal-root" id="modal-container"></div>
+  </body>
+</html>
