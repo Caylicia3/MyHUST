@@ -125,8 +125,9 @@ class AlbumApp {
   }
 
   landmarkOf(location) {
-    if (!location?.landmarkId) return null;
-    return (this.manifest.landmarks ?? []).find((item) => item.id === location.landmarkId) ?? null;
+    if (!location) return null;
+    return (this.manifest.landmarks ?? []).find((item) => item.id === location.landmarkId)
+      ?? landmarkAt(this.manifest, location.u, location.v);
   }
 
   albumsAt(locationId) {
@@ -246,20 +247,21 @@ class AlbumApp {
 
     const landmark = landmarkAt(this.manifest, point.u, point.v);
     if (landmark) {
-      const existing = this.locations.find((item) => item.landmarkId === landmark.id);
+      const existing = this.locations.find((item) => this.landmarkOf(item)?.id === landmark.id);
       if (existing) return this.openLocation(existing);
     }
 
-    const near = this.nearestLocation(point);
+    const near = this.nearestLocation(point, landmark);
     if (near) return this.openLocation(near);
 
     await this.startCreate({ u: point.u, v: point.v, landmarkId: landmark?.id ?? null });
   }
 
-  nearestLocation(point) {
+  nearestLocation(point, landmark = null) {
     const threshold = this.config.mergeDistance ?? 0.02;
     let best = null;
     for (const location of this.locations) {
+      if (landmark && this.landmarkOf(location)?.id !== landmark.id) continue;
       const distance = Math.hypot(location.u - point.u, location.v - point.v);
       if (distance <= threshold && (!best || distance < best.distance)) best = { location, distance };
     }
@@ -319,17 +321,31 @@ class AlbumApp {
       let media = [];
       if (mode === 'edit' && album) {
         media = (await this.store.getMediaList(album.mediaIds ?? [])).filter(Boolean);
+        if (album.coverMediaId && !media.some((item) => item.id === album.coverMediaId)) {
+          const savedCover = await this.store.getMedia(album.coverMediaId);
+          if (savedCover) media.push(savedCover);
+        }
       }
+      const spot = location ?? draft ?? this.locations.find((item) => item.id === album?.locationId);
+      const landmark = this.landmarkOf(spot);
+      const cover = await buildCover({ manifest: this.manifest, manifestBase: this.config.assetBase, location: spot, landmark });
+      const defaultCover = cover ? { id: newId(), kind: 'cover', name: landmark ? `${landmark.name} · 默认封面` : '地图区域 · 默认封面',
+        mime: cover.mime, blob: cover.blob, width: cover.width, height: cover.height } : null;
+      const savedCoverId = album?.coverMediaId;
+      const hasSavedCover = media.some((item) => item.id === savedCoverId);
+      if (!hasSavedCover && defaultCover) media.push(defaultCover);
       const state = {
         mode,
         location: location ?? null,
         draft: draft ?? null,
         album: album ?? null,
-        title: album?.title ?? (draft?.landmarkId ? this.landmarkOf(draft)?.name ?? '' : ''),
+        title: album?.title ?? landmark?.name ?? '',
         text: album?.content?.payload?.text ?? '',
         author: album?.content?.payload?.author ?? '',
         media,
-        coverMediaId: album?.coverMediaId ?? null,
+        coverMediaId: hasSavedCover ? savedCoverId : defaultCover?.id ?? null,
+        defaultCover,
+        defaultCoverLabel: landmark ? `${landmark.name}的贴纸` : '标记附近的地图',
       };
       this.editorState = state;
 
@@ -337,11 +353,21 @@ class AlbumApp {
         state,
         callbacks: {
           onAddImages: () => this.pickImages().catch((error) => this.fail(error)),
+          onChangeCover: () => this.pickCover().catch((error) => this.fail(error)),
+          onResetCover: () => {
+            if (!state.defaultCover) return;
+            if (!state.media.some((item) => item.id === state.defaultCover.id)) state.media.push(state.defaultCover);
+            state.coverMediaId = state.defaultCover.id;
+            editor.refresh();
+          },
           onAddAudio: () => this.pickAudio().catch((error) => this.fail(error)),
           onToggleRecord: () => this.toggleRecord(editor).catch((error) => this.fail(error)),
           onRemoveMedia: (id) => {
             state.media = state.media.filter((item) => item.id !== id);
-            if (state.coverMediaId === id) state.coverMediaId = null;
+            if (state.coverMediaId === id) {
+              if (state.defaultCover && !state.media.some((item) => item.id === state.defaultCover.id)) state.media.push(state.defaultCover);
+              state.coverMediaId = state.defaultCover?.id ?? null;
+            }
             editor.refresh();
           },
           onSetCover: (id) => {
@@ -384,6 +410,19 @@ class AlbumApp {
 
   closeEditor() {
     this.modal.close();
+  }
+
+  async pickCover() {
+    const state = this.editorState;
+    const [file] = await pickFiles('image/*', false);
+    if (!file || !isImage(file) || this.editorState !== state) return;
+    const image = await compressImage(file, { maxEdge: 960, quality: 0.86 });
+    if (this.editorState !== state) return;
+    const item = { id: newId(), kind: 'cover', name: file.name || '相册封面',
+      mime: image.mime, blob: image.blob, width: image.width, height: image.height };
+    state.media.push(item);
+    state.coverMediaId = item.id;
+    this.editor.refresh();
   }
 
   async pickImages() {
@@ -460,7 +499,7 @@ class AlbumApp {
     this.busy = true;
     try {
       let location = state.location;
-      let media = state.media.slice();
+      let media = state.media.filter((item) => item.kind !== 'cover' || item.id === state.coverMediaId);
 
       if (state.mode === 'create') {
         if (!location) {

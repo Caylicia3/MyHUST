@@ -47,6 +47,8 @@ export class AlbumEditor {
    *   state: {title: string, text: string, author: string, media: any[], coverMediaId: string|null},
    *   callbacks: {
    *     onAddImages: () => void,
+     *     onChangeCover: () => void,
+     *     onResetCover: () => void,
    *     onAddAudio: () => void,
    *     onToggleRecord: () => void,
    *     onRemoveMedia: (id: string) => void,
@@ -88,6 +90,7 @@ export class AlbumEditor {
     });
     this.textArea.value = state.text ?? '';
 
+    this.coverPreview = h('div', { class: 'mh-editor-cover' });
     this.mediaGrid = h('div', { class: 'mh-media-grid' });
     this.recordBtn = h(
       'button',
@@ -99,6 +102,7 @@ export class AlbumEditor {
       'div',
       {},
       h('div', { class: 'mh-field' }, h('label', { text: '标题' }), this.titleInput),
+      h('div', { class: 'mh-field' }, h('label', { text: '相册封面' }), this.coverPreview),
       h('div', { class: 'mh-field' }, h('label', { text: '署名' }), this.authorInput),
       h(
         'div',
@@ -116,7 +120,7 @@ export class AlbumEditor {
       ),
       h('p', {
         class: 'mh-hint',
-        text: '封面会自动从建筑小图或地图上裁取；也可以在图片上点「设为封面」。',
+        text: '封面可以单独更换，也可以把下方的内容图片设为封面。',
       }),
     );
 
@@ -129,13 +133,28 @@ export class AlbumEditor {
   }
 
   refresh() {
+    const cover = this.state.media.find((item) => item.id === this.state.coverMediaId);
+    this.coverPreview.replaceChildren();
+    const preview = cover
+      ? h('img', { class: 'mh-editor-cover-image', src: this.callbacks.urlFor(cover), alt: '当前相册封面' })
+      : h('div', { class: 'mh-editor-cover-empty', text: '尚无封面' });
+    const isDefault = Boolean(cover && cover.id === this.state.defaultCover?.id);
+    this.coverPreview.append(preview, h('div', { class: 'mh-editor-cover-controls' },
+      h('p', { class: 'mh-hint', text: !cover ? '可以选择一张图片作为封面。' : isDefault ? `默认使用${this.state.defaultCoverLabel}，可以随时更换。` : '当前使用你选择的封面。' }),
+      h('div', { class: 'mh-browse-tools' },
+        h('button', { class: 'mh-btn', type: 'button', onclick: () => this.callbacks.onChangeCover() }, '更换封面'),
+        this.state.defaultCover && !isDefault
+          ? h('button', { class: 'mh-btn', type: 'button', onclick: () => this.callbacks.onResetCover() }, '恢复默认封面') : null,
+      ),
+    ));
     const grid = this.mediaGrid;
     grid.replaceChildren();
-    if (!this.state.media.length) {
+    const contentMedia = this.state.media.filter((item) => item.kind !== 'cover');
+    if (!contentMedia.length) {
       grid.appendChild(h('p', { class: 'mh-hint', text: '还没有图片或音频。' }));
       return;
     }
-    for (const media of this.state.media) {
+    for (const media of contentMedia) {
       const isCover = this.state.coverMediaId === media.id;
       const tile = h('div', { class: 'mh-media-tile' });
       if (media.kind === 'audio') {

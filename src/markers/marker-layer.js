@@ -34,7 +34,7 @@ export class MarkerLayer {
 
   attach() {
     const overlay = this.map?.overlay;
-    if (!overlay) throw new Error('createAlbumApp 需要一个实现了 CONTRACT 6.1 的 map（缺少 overlay）');
+    if (!overlay) throw new Error('地图接口缺少 overlay，无法挂载相册标记');
     this.root = svgEl('g', { class: 'mh-markers' });
     overlay.appendChild(this.root);
     this.syncLoop();
@@ -186,12 +186,19 @@ export class MarkerLayer {
 /** 判断归一化坐标是否落在某个 landmark 的 hitArea 多边形内。 */
 export function landmarkAt(manifest, u, v) {
   const landmarks = Array.isArray(manifest?.landmarks) ? manifest.landmarks : [];
+  let best = null;
+  let nearest = Infinity;
   for (const landmark of landmarks) {
     const area = landmark.hitArea;
     if (!Array.isArray(area) || area.length < 3) continue;
-    if (pointInPolygon(u, v, area)) return landmark;
+    if (!pointInPolygon(u, v, area)) continue;
+    // 相邻地标的点选区有重叠时，选距离地标中心最近的一处。
+    const distance = Number.isFinite(landmark.u) && Number.isFinite(landmark.v)
+      ? Math.hypot((u - landmark.u) * (manifest.width || 1), (v - landmark.v) * (manifest.height || 1))
+      : Infinity;
+    if (!best || distance < nearest) { best = landmark; nearest = distance; }
   }
-  return null;
+  return best;
 }
 
 function pointInPolygon(x, y, polygon) {

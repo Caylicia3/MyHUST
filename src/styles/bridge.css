@@ -1,0 +1,651 @@
+/* 页面、相册与唯一主题之间的公共样式桥接。 */
+
+:root {
+  /* ---- 底与墨 ---- */
+  --t-page: #c4c6c0;
+  --t-page-2: #cfd1cb;
+  --t-ink: #111210;
+  --t-ink-2: #2b2c28;
+  --t-muted: #555850;
+  --t-rule: rgba(17, 18, 16, 0.14);
+  --t-rule-2: rgba(17, 18, 16, 0.08);
+  --t-rule-w: 1px;
+  --t-header-rule: 0 solid transparent;
+  --t-frame-radius: 10px;
+
+  /* ---- 强调 ---- */
+  --t-accent: #e7df9d;
+  --t-accent-ink: #111210;
+  --t-accent-hover: #ded58f;
+  --t-accent-2: #b79a6d;
+  --t-accent-3: #a6b79c;
+  --t-danger: #a4593f;
+  --t-danger-rule: #ddc7bb;
+  --t-link: #111210;
+
+  /* ---- 按钮 ---- */
+  --t-btn-border: rgba(17, 18, 16, 0.11);
+  --t-btn-dark-bg: #111210;
+  --t-btn-dark-ink: #f5f5ef;
+  --t-btn-dark-bg-hover: #2b2c28;
+  --t-btn-ghost-bg: rgba(255, 255, 255, 0.07);
+  --t-btn-ghost-bg-hover: rgba(255, 255, 255, 0.21);
+  --t-hover-bg: rgba(255, 255, 255, 0.35);
+
+  /* ---- 形状 ---- */
+  --t-r-btn: 999px;
+  --t-r-card: 10px;
+  --t-r-dialog: 16px;
+  --t-r-input: 8px;
+  --t-r-chip: 999px;
+  --t-r-badge: 999px;
+
+  /* ---- 字体：只用中文字体 ----
+     本机已装 Noto Serif SC / Noto Sans SC，两者都是可变字重 300-900，
+     所以 6 套主题的差异靠「宋 vs 黑」和「字重对比」拉开，不引入任何西文字体。
+     西文与数字（MyHUST、署名里的 OpenStreetMap）落到中文字体自带的字形上。 */
+  --t-cjk-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --t-cjk-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --t-display: var(--t-cjk-sans);
+  --t-body: var(--t-cjk-sans);
+  --t-ui: var(--t-body);
+  /* 等宽在中文字体上不成立（汉字本就是等宽方块），指向黑体栈，
+     需要对齐数字的地方由各主题自己加 tabular-nums。 */
+  --t-mono: var(--t-cjk-sans);
+  --t-card-img-filter: saturate(0.9);
+  --t-card-img-filter-hover: saturate(1);
+  --t-display-w: 750;
+  --t-display-ls: -0.02em;
+  --t-display-lh: 1.12;
+  --t-body-w: 400;
+  --t-eyebrow-size: clamp(12px, 0.85vw, 14px);
+  --t-eyebrow-ls: 0.08em;
+  --t-eyebrow-w: 400;
+  --t-brand-ls: -0.04em;
+  --t-brand-w: 500;
+  --t-nav-size: clamp(12px, 0.85vw, 14px);
+  --t-nav-ls: 0;
+  --t-desc-lh: 1.7;
+
+  /* ---- 相册区 ---- */
+  --t-albums-x: 3%;
+  --t-albums-y: 70px;
+  --t-h2-size: clamp(30px, 3.3vw, 50px);
+  --t-h2-w: 700;
+  --t-h2-ls: -0.02em;
+  --t-link-size: 13px;
+  --t-browse-head-rule: 1px solid var(--t-rule-2);
+  --t-browse-title-size: 17px;
+  --t-browse-title-w: 500;
+  --t-browse-title-ls: 0.2em;
+  --t-grid-cols: repeat(auto-fill, minmax(196px, 1fr));
+  --t-grid-gap: 26px 20px;
+  --t-grid-margin: 22px;
+  --t-card-ratio: 4 / 3;
+  --t-card-pad: 10px 2px 0;
+  --t-card-title-size: 15px;
+  --t-card-title-w: 500;
+  --t-card-title-ls: 0.1em;
+  --t-card-meta-size: 11px;
+  --t-card-meta-ls: 0.14em;
+  --t-card-text-size: 12.5px;
+  --t-card-text-lh: 1.8;
+
+  /* ---- 弹窗 / 输入 / 提示 ---- */
+  --t-dialog-bg: linear-gradient(180deg, var(--t-page-2), var(--t-page) 70%);
+  --t-dialog-shadow: 0 40px 90px rgba(17, 18, 16, 0.28);
+  --t-backdrop: rgba(196, 198, 192, 0.66);
+  --t-foot-bg: rgba(255, 255, 255, 0.18);
+  --t-input-bg: rgba(255, 255, 255, 0.3);
+  --t-input-bg-focus: rgba(255, 255, 255, 0.6);
+  --t-placeholder: #7b7d75;
+  --t-remove-bg: rgba(17, 18, 16, 0.6);
+  --t-remove-ink: #f5f5ef;
+  --t-toast-bg: rgba(17, 18, 16, 0.92);
+  --t-toast-ink: #f5f5ef;
+
+  /* ---- 地图标记 ---- */
+  --t-pin: #6f8568;
+  --t-pin-stroke: #f8f3e7;
+  --t-pin-dot: #f8f3e7;
+
+  /* ---- 映射到 A 外壳已有的变量名 ---- */
+  --mh-paper: var(--t-page);
+  --mh-ink: var(--t-ink);
+  --mh-yellow: var(--t-accent);
+  --mh-muted: var(--t-muted);
+  font-family: var(--t-body);
+  font-weight: var(--t-body-w);
+}
+
+/* ==========================================================================
+   A 外壳：只改颜色、字体、圆角。面板几何（--frame-top-start 等）一个都不碰。
+   ========================================================================== */
+
+body .mh-app-skip { color: var(--t-btn-dark-ink); background: var(--t-btn-dark-bg); }
+body .mh-app-header { background: var(--t-page); border-bottom: var(--t-header-rule); }
+body .mh-app-brand { font-family: var(--t-ui); font-weight: var(--t-brand-w); letter-spacing: var(--t-brand-ls); color: var(--t-ink); }
+body .mh-app-nav { gap: clamp(25px, 3.2vw, 50px); }
+body .mh-app-nav a { font-family: var(--t-ui); font-size: var(--t-nav-size); letter-spacing: var(--t-nav-ls); color: var(--t-ink); }
+body .mh-app-start {
+  font-family: var(--t-ui);
+  padding: 11px 16px;
+  border: var(--t-rule-w) solid var(--t-btn-border);
+  border-radius: var(--t-r-btn);
+  background: var(--t-accent);
+  color: var(--t-accent-ink);
+  font-size: var(--t-nav-size);
+  letter-spacing: var(--t-nav-ls);
+}
+
+body .mh-app-eyebrow {
+  font-family: var(--t-ui);
+  font-size: var(--t-eyebrow-size);
+  letter-spacing: var(--t-eyebrow-ls);
+  font-weight: var(--t-eyebrow-w);
+  color: var(--t-accent-2);
+}
+body .mh-app-intro h1 {
+  font-family: var(--t-display);
+  font-weight: var(--t-display-w);
+  letter-spacing: var(--t-display-ls);
+  line-height: var(--t-display-lh);
+  color: var(--t-ink);
+}
+body .mh-app-description { line-height: var(--t-desc-lh); color: var(--t-ink-2); }
+
+body .mh-app-button {
+  font-family: var(--t-ui);
+  border: var(--t-rule-w) solid var(--t-btn-border);
+  border-radius: var(--t-r-btn);
+}
+body .mh-app-button-dark { color: var(--t-btn-dark-ink); background: var(--t-btn-dark-bg); border-color: var(--t-btn-dark-bg); }
+body .mh-app-button-dark:hover { background: var(--t-btn-dark-bg-hover); border-color: var(--t-btn-dark-bg-hover); }
+body .mh-app-button-light { color: var(--t-ink); background: var(--t-btn-ghost-bg); }
+body .mh-app-button-light:hover { background: var(--t-btn-ghost-bg-hover); }
+
+/* 遮罩与缺角片跟着页面底色走 —— 地图露出多少只由 transform 决定，这里不参与 */
+body .mh-app-map-cover,
+body .mh-app-map-cover-side { background: var(--t-page); }
+body .mh-app-map-corner.is-left { background: radial-gradient(circle at 100% 100%, transparent 9.6px, var(--t-page) 10px); }
+body .mh-app-map-corner.is-right { background: radial-gradient(circle at 0 100%, transparent 9.6px, var(--t-page) 10px); }
+
+/* ==========================================================================
+   标题区两层视频（都挂在遮罩里）
+   --------------------------------------------------------------------------
+   两层都在离线处理好了，网页运行时不用任何 filter / backdrop-filter ——
+   那类滤镜每帧都要重算整块区域，会抢地图动效的帧。
+
+   两层都是遮罩的子元素：遮罩靠 transform 移动，它们跟着走，所以 main.js 不需要
+   知道它们的存在，地图动效一个字节都不受影响。视频自己不带 transform /
+   will-change，避免和遮罩的 transform 叠成两次合成。
+
+   几何：遮罩底边就是面板上缘（main.js 用 translateY(top - H) 保证），所以两层
+   下沿都正好停在地图上沿，绝不压地图；上沿从页头底边开始，往上滚时随遮罩一起
+   滑到页头后面，被不透明的页头挡住。
+
+   层次（从下到上）：
+     玻璃底色 → 磨砂视频（预模糊）→ 颗粒/高光/薄纱 → 清晰视频（透明底）→ 文字柔化底 → 文字
+   四个 --t-glass-* 与四个 --t-sharp-* 变量都由主题填，桥接层不给任何颜色。
+   默认不开（display:none）。
+   ========================================================================== */
+
+body .mh-app-cover-glass,
+body .mh-app-cover-sharp {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* 100% - --frame-top-start = 遮罩顶边到面板上缘的距离；再加页头高度就是页头底边。
+
+     顶边优先用主题给的 --t-cover-top（固定值）：主题 6 把页头压到 3/4 后，
+     若仍跟着 --mh-header-h 走，视频层会被往上拉、露出页头底边。
+     缺省回落到 --mh-header-h，其它主题行为不变。 */
+  top: calc(var(--t-cover-top, var(--mh-header-h)) + 100% - var(--frame-top-start));
+  overflow: hidden;
+}
+
+body .mh-app-cover-glass { display: var(--t-glass-display, none); background: var(--t-page); }
+body .mh-app-cover-sharp { display: var(--t-sharp-display, none); pointer-events: none; }
+
+/* 「放大」：视频盒子比容器大一圈（bleed），object-fit: cover 把它铺满，
+   多出来的部分被容器的 overflow: hidden 裁掉 —— 上方放不下的部分就是这样裁掉的。
+   下沿保持贴底：长卷的地面线正好落在地图上沿。
+   纯布局变化，不用 transform。
+
+   宽高必须显式写：<video> 是替换元素，width:auto 取的是视频固有尺寸而不是
+   left/right 撑出来的框，早先漏了这两行导致清晰层只有 1280 宽、右边露出硬边。 */
+body .mh-app-cover-video,
+body .mh-app-cover-sharp-video {
+  position: absolute;
+  left: calc(var(--t-cover-bleed, 0) * -1%);
+  width: calc(100% + var(--t-cover-bleed, 0) * 2%);
+  top: calc(var(--t-cover-bleed, 0) * -1%);
+  height: calc(100% + var(--t-cover-bleed, 0) * 1%);
+  object-fit: cover;
+  object-position: 50% 50%;
+  transform: none;
+}
+
+/* 清晰层与磨砂层错位：整体再下移一点，两层的地平线不重合，读得出前后纵深 */
+body .mh-app-cover-sharp-video { top: calc(var(--t-cover-bleed, 0) * -1% + var(--t-sharp-drop, 0) * 1%); }
+
+/* 磨砂的「砂」+ 玻璃的亮边 + 保证文字对比度的纸色薄纱。 */
+body .mh-app-cover-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    var(--t-glass-grain, none) 0 0 / 128px 128px repeat,
+    var(--t-glass-sheen, none),
+    linear-gradient(
+      180deg,
+      var(--t-glass-veil-top, var(--t-page)) 0%,
+      var(--t-glass-veil-bottom, var(--t-page)) 100%
+    );
+}
+
+/* 文字柔化底：只罩住文字那一块，向右渐隐，护住文字但不糊整幅画面。
+
+   上下必须与两层视频**完全等高**（早期版本比视频矮一截，上下各露一条边，很丑）。
+   所以直接挂在 #map-cover 上，用与玻璃层 / 清晰层**同一个 top 公式**：
+     top: calc(var(--mh-header-h) + 100% - var(--frame-top-start))  bottom: 0
+   这样三层的上下沿逐像素对齐，永远同高。
+
+   z-index:1 让它盖在清晰层之上；#intro 自己 z-index:4，所以文字仍压在柔化底上面。
+
+   右侧渐变必须严格归零（早期用椭圆渐变，盒子右缘 alpha 还剩 0.416 就被硬切，
+   那就是 x≈841 那条竖直硬边）。实心段结束在文字右缘 —— 文字最右 x≈603，
+   盒子宽 60% = 812px，603 正好落在 74% 处，所以取 73%。 */
+body .mh-app-map-cover::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  bottom: 0;
+  top: calc(var(--t-cover-top, var(--mh-header-h)) + 100% - var(--frame-top-start));
+  width: var(--t-text-veil-w, 70%);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--t-text-veil, transparent) 0%,
+    var(--t-text-veil, transparent) var(--t-text-veil-solid, 73%),
+    transparent 100%
+  );
+}
+
+/* 减弱动态效果：遮罩整块不显示，两层视频都不参与 */
+@media (prefers-reduced-motion: reduce) {
+  body .mh-app-cover-video,
+  body .mh-app-cover-sharp-video { display: none; }
+}
+
+/* 标题层的下沿阴影：让标题层像一块浮在地图上方的板，读得出立体感。
+
+   挂在 #map-cover 的 ::after 上，top: 100% —— 落在遮罩底边**下方**，也就是地图上沿。
+   遮罩被 main.js 用 translateY 移动时，阴影是它的子元素，跟着一起走，
+   所以滚动全程阴影都贴着面板上缘，不需要任何脚本联动。
+
+   之前挂在 .mh-app-stage-sticky::after 上是错的：那个伪元素不随滚动移动，
+   面板上缘上升后阴影停在初始位置会横在地图中间，只能靠脚本在滚动后撤掉 ——
+   结果就是用户看到的「往上滑动时阴影没有了」。
+
+   #map-cover 自身 overflow 可见（只有子层 glass/sharp 设了 overflow:hidden），
+   所以 top:100% 的阴影不会被裁掉。pointer-events:none 不挡交互。 */
+body .mh-app-map-cover::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--t-cover-shadow-h, 0px);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--t-cover-shadow, transparent) 0%,
+    transparent 100%
+  );
+}
+
+/* 面板圆角：main.js 只读 --frame-radius-start，不写它，所以主题可以换值。
+   --frame-top-start / --frame-x-start 一个都不碰 —— 面板高度与位置是 A 定死的几何。 */
+body .mh-app-stage-sticky { --frame-radius-start: var(--t-frame-radius); }
+
+/* 「开始记录」的提示条：点完按钮、地图展开后浮在全屏地图顶部，提示「点地图上任意位置」。
+   节点由 /app/start-record.js 动态插入 #map-overlay（那个节点 main.js 展开时不清空），
+   所以全屏期间它跟着覆盖层走，不需要滚动联动；关闭全屏时由同一个脚本移除。
+   默认 display:none —— 其它主题不显示它。 */
+body .mh-start-hint {
+  display: var(--t-start-hint-display, none);
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  z-index: 3;
+  margin: 0;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border: var(--t-rule-w) solid var(--t-rule);
+  border-radius: var(--t-r-btn);
+  background: var(--t-accent-3);
+  color: var(--t-ink);
+  font-family: var(--t-ui);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 4px 4px 0 var(--t-rule);
+}
+
+/* 标题里的强调片段：中文没有斜体（typography.md 4.3），用颜色/字重代替 italic */
+body .mh-app-intro h1 em { font-style: normal; }
+
+/* 相册区 */
+body .mh-app-albums {
+  margin: 0 var(--t-albums-x);
+  padding: var(--t-albums-y) 0 calc(var(--t-albums-y) * 0.6);
+  /* 建一个独立的层叠上下文：底纹用 z-index:-1 落在相册区内部最底层。
+     ⚠️ 不能用 z-index:0 —— 按 CSS 2.1 Appendix E 的绘制顺序，非定位内容
+     （position:static 的卡片）在第 3 步画，z-index:0 的定位元素在第 6 步画，
+     所以 z-index:0 的底纹会**盖在卡片上面**。负层级才落在内容之下；
+     而 isolation:isolate 保证负层级不会掉出相册区、跑到页面底色下面去。 */
+  position: relative;
+  isolation: isolate;
+}
+body .mh-app-albums-heading { gap: 30px; }
+body .mh-app-albums-heading h2 {
+  font-family: var(--t-display);
+  font-size: var(--t-h2-size);
+  font-weight: var(--t-h2-w);
+  letter-spacing: var(--t-h2-ls);
+  color: var(--t-ink);
+}
+body .mh-app-albums-heading a { font-family: var(--t-ui); font-size: var(--t-link-size); color: var(--t-link); }
+body .mh-app-browse-mount { color: var(--t-muted); }
+
+/* ==========================================================================
+   相册区背景：B 点阵半调大字 + C 底部时间轴
+   --------------------------------------------------------------------------
+   **相册区自己建一个层叠上下文**（isolation:isolate + position:relative）。
+   底纹用 z-index:-1 —— 在这个层叠上下文里，负层级画在相册区自身背景之上、
+   所有非定位内容（卡片、文字）之下，所以大字天然被卡片压住，不需要改任何内容元素
+   的层级。（z-index:-1 曾经看不见，是因为当时相册区还不是层叠上下文，负层级会
+   掉到页面底色下面；有了 isolation:isolate 之后就不会了。）
+
+   字体只用中文（--t-display），不引入西文字体。
+   两层默认 display:none，由主题的 --t-album-bg-* 开关。
+   ========================================================================== */
+
+/* ---- B：点阵半调大字 ----
+   点阵用 mask 做的：radial-gradient 在 7px 网格上挖圆点，字本身是实色。
+   半径用 @property 注册成 <length>，这样悬停时能被 transition 平滑插值 ——
+   点的半径从「细点」涨到「连成实心字」，而不是突然切换。
+
+   圆点半径：静止 1.1px（细点，能读出字形但不抢眼）；
+   悬停 2.6px（网格 7px 的一半多一点，圆点几乎相连，字变成实心）。
+
+   ⚠️ 必须是**真实 DOM 元素**（index.html 里的 .mh-album-word），不能用
+   .mh-app-albums::after：实测伪元素 + mask + 大字号下 CDP 真实鼠标事件
+   （Input.dispatchMouseEvent mouseMoved）完全命中不到 ::after，mouseover
+   不触发、:hover 不生效，圆点半径一直停在 1.1px。换成真实元素后 hover 正常。
+   ::after 已经让给主题 6 画顶部的三原色色带。 */
+@property --mh-dot-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 1.1px;
+}
+
+body .mh-album-word {
+  display: var(--t-album-bg-display, none);
+  position: absolute;
+  z-index: -1;
+  right: 1.5%;
+  /* 贴着相册区底边往上一截：卡片只占上半部分，下半截空白正好给大字 */
+  bottom: 90px;
+  margin: 0;
+  font-family: var(--t-display);
+  font-size: clamp(180px, 24vw, 340px);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: var(--t-album-bg-word-ink, var(--t-ink));
+  opacity: var(--t-album-bg-word-alpha, 0.14);
+  --mh-dot-r: 1.1px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 var(--mh-dot-r), transparent calc(var(--mh-dot-r) + 0.4px));
+  mask-image: radial-gradient(circle at 50% 50%, #000 var(--mh-dot-r), transparent calc(var(--mh-dot-r) + 0.4px));
+  -webkit-mask-size: 7px 7px;
+  mask-size: 7px 7px;
+  pointer-events: auto;
+  cursor: default;
+  user-select: none;
+  transition:
+    --mh-dot-r 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+/* 悬停：圆点涨大到连成实心字，同时整体更实 */
+body .mh-album-word:hover {
+  --mh-dot-r: 2.6px;
+  opacity: var(--t-album-bg-word-alpha-hover, 0.3);
+}
+
+/* 触屏没有 hover，点阵大字保持静止的细点状态，不做任何动效 */
+@media (hover: none), (pointer: coarse) {
+  body .mh-album-word { transition: none; }
+}
+
+/* 减弱动态效果：直接关掉过渡（点阵本身是静态装饰，保留但不响应） */
+@media (prefers-reduced-motion: reduce) {
+  body .mh-album-word { transition: none; }
+  body .mh-album-word:hover { --mh-dot-r: 1.1px; opacity: var(--t-album-bg-word-alpha, 0.14); }
+}
+
+/* ---- C：底部时间轴 ----
+   刻度线与年份用 repeating-linear-gradient 画，不用 SVG：纯 CSS 零请求。
+   时间轴挂在相册区最底部（bottom:0），通栏，左右负外边距顶掉相册区两侧留白。
+
+   **不能用 .mh-app-albums::before** —— 主题 6 已经用它画顶部的三原色色带了。
+   所以时间轴是一个独立的 <div>，由 index.html 放进相册区、由 JS 填年份和圆点。 */
+body .mh-album-timeline {
+  display: var(--t-album-bg-display, none);
+  position: absolute;
+  z-index: -1;
+  /* 通栏：--t-albums-x 是百分比，用在 left/right 上按相册区**自身**宽度解析
+     （3% × 1353.6 = 40.59px），而相册区的 margin 按父容器解析（3% × 1440 = 43.19px），
+     两个基准不同会左右各差 2.6px。改成 100vw 基准：视口宽减去相册区自身宽的一半。 */
+  left: calc((100% - 100vw) / 2);
+  right: calc((100% - 100vw) / 2);
+  bottom: 0;
+  height: 96px;
+  pointer-events: none;
+  color: var(--t-album-axis-ink, var(--t-ink));
+}
+
+/* 轴线：一条 1px 实线 */
+body .mh-album-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30px;
+  height: 1px;
+  background: var(--t-album-axis-ink, var(--t-ink));
+  opacity: var(--t-album-axis-alpha, 0.34);
+}
+
+/* 刻度：每 20px 一道短刻度，每 100px 一道长刻度 */
+body .mh-album-timeline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20px;
+  height: 10px;
+  opacity: var(--t-album-axis-alpha, 0.34);
+  background:
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 20px) 0 0 / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 100px) 0 0 / 100% 10px no-repeat;
+}
+
+/* 年份标签：与圆点用**同一套 left% 公式** + translateX(-50%) 居中，
+   所以圆点永远正对标签中心（早先用 flex space-between，两套基准不同，
+   圆点比标签中心偏左约 9px）。标签本身是 inline-block 绝对定位。 */
+body .mh-album-timeline-label {
+  position: absolute;
+  top: 44px;
+  transform: translateX(-50%);
+  font-family: var(--t-ui);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: var(--t-album-axis-label-alpha, 0.6);
+}
+
+/* 三原色圆点：标出有相册的年份位置 */
+body .mh-album-timeline-dot {
+  position: absolute;
+  top: 25px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--t-accent);
+}
+body .mh-album-timeline-dot.is-blue { background: var(--t-accent-2); }
+body .mh-album-timeline-dot.is-yellow { background: var(--t-accent-3); }
+
+/* ==========================================================================
+   B 相册模块：把 .mh-browse / .mh-dialog / .mh-toast 上重定义的 --mh-* 拉回主题
+   ========================================================================== */
+
+body .mh-app,
+body .mh-browse,
+body .mh-dialog,
+body .mh-toast {
+  --mh-paper: var(--t-page);
+  --mh-paper-soft: var(--t-page-2);
+  --mh-ink: var(--t-ink);
+  --mh-ink-soft: var(--t-ink-2);
+  --mh-muted: var(--t-muted);
+  --mh-line: var(--t-rule);
+  --mh-line-soft: var(--t-rule-2);
+  --mh-sage: var(--t-accent-3);
+  --mh-sage-deep: var(--t-accent);
+  --mh-warm: var(--t-accent-2);
+  --mh-danger: var(--t-danger);
+  font-family: var(--t-body);
+  font-weight: var(--t-body-w);
+  color: var(--t-ink);
+}
+body .mh-browse button,
+body .mh-app button { font-family: inherit; }
+
+/* ---- 按钮 ---- */
+body .mh-btn {
+  font-family: var(--t-ui);
+  border-width: var(--t-rule-w);
+  border-radius: var(--t-r-btn);
+  color: var(--t-ink-2);
+}
+body .mh-btn:hover { color: var(--t-ink); border-color: var(--t-accent-2); background: var(--t-hover-bg); }
+body .mh-btn-primary { color: var(--t-accent-ink); background: var(--t-accent); border-color: var(--t-accent); }
+body .mh-btn-primary:hover { color: var(--t-accent-ink); background: var(--t-accent-hover); border-color: var(--t-accent-hover); }
+body .mh-btn-danger { color: var(--t-danger); border-color: var(--t-danger-rule); }
+body .mh-btn-danger:hover { color: var(--t-danger); border-color: var(--t-danger); background: transparent; }
+body .mh-icon-btn { border-width: var(--t-rule-w); border-radius: var(--t-r-btn); }
+body .mh-status { font-family: var(--t-ui); color: var(--t-accent-2); }
+body .mh-hint { color: var(--t-muted); }
+body .mh-empty { color: var(--t-muted); }
+body .mh-eyebrow { font-family: var(--t-ui); color: var(--t-accent-2); }
+body .mh-chip { font-family: var(--t-ui); border-width: var(--t-rule-w); border-radius: var(--t-r-chip); background: var(--t-page-2); color: var(--t-ink-2); }
+
+/* ---- 浏览区 ---- */
+body .mh-browse-head { border-bottom: var(--t-browse-head-rule); }
+body .mh-browse-title {
+  font-family: var(--t-display);
+  font-size: var(--t-browse-title-size);
+  font-weight: var(--t-browse-title-w);
+  letter-spacing: var(--t-browse-title-ls);
+  color: var(--t-ink);
+}
+body .mh-browse-title span { color: var(--t-muted); }
+body .mh-browse-grid {
+  grid-template-columns: var(--t-grid-cols);
+  gap: var(--t-grid-gap);
+  margin-top: var(--t-grid-margin);
+}
+body .mh-card { color: var(--t-ink); }
+body .mh-card img {
+  aspect-ratio: var(--t-card-ratio);
+  border-radius: var(--t-r-card);
+  filter: var(--t-card-img-filter);
+}
+body .mh-card:hover img { filter: var(--t-card-img-filter-hover); }
+body .mh-card-body { padding: var(--t-card-pad); }
+body .mh-card-title {
+  font-family: var(--t-display);
+  font-size: var(--t-card-title-size);
+  font-weight: var(--t-card-title-w);
+  letter-spacing: var(--t-card-title-ls);
+  color: var(--t-ink);
+}
+body .mh-card-meta { font-size: var(--t-card-meta-size); letter-spacing: var(--t-card-meta-ls); color: var(--t-muted); }
+body .mh-card-text { font-size: var(--t-card-text-size); line-height: var(--t-card-text-lh); color: var(--t-ink-2); }
+
+/* ---- 弹窗 ---- */
+body .mh-dialog {
+  border-width: var(--t-rule-w);
+  border-radius: var(--t-r-dialog);
+  background: var(--t-dialog-bg);
+  box-shadow: var(--t-dialog-shadow);
+  color: var(--t-ink);
+}
+body .mh-dialog::backdrop { background: var(--t-backdrop); }
+body .mh-dialog-title { font-family: var(--t-display); color: var(--t-ink); }
+body .mh-dialog-sub { font-family: var(--t-ui); color: var(--t-muted); }
+body .mh-dialog-foot { border-top: var(--t-rule-w) solid var(--t-rule-2); background: var(--t-foot-bg); }
+
+/* ---- 地点列表 ---- */
+body .mh-album-list li + li { border-top: var(--t-rule-w) solid var(--t-rule-2); }
+body .mh-album-row { color: var(--t-ink); }
+body .mh-thumb { border-radius: var(--t-r-card); }
+body .mh-album-row-title { font-family: var(--t-display); color: var(--t-ink); }
+body .mh-album-row-meta { font-family: var(--t-ui); color: var(--t-muted); }
+body .mh-chevron { color: var(--t-rule); }
+body .mh-album-row:hover .mh-chevron { color: var(--t-accent-2); }
+
+/* ---- 编辑器 ---- */
+body .mh-field > label { font-family: var(--t-ui); color: var(--t-muted); }
+body .mh-input,
+body .mh-textarea {
+  border-width: var(--t-rule-w);
+  border-radius: var(--t-r-input);
+  background: var(--t-input-bg);
+  color: var(--t-ink);
+}
+body .mh-input:focus,
+body .mh-textarea:focus { border-color: var(--t-accent-2); background: var(--t-input-bg-focus); }
+body .mh-input::placeholder,
+body .mh-textarea::placeholder { color: var(--t-placeholder); }
+body .mh-media-tile { border-width: var(--t-rule-w); border-radius: var(--t-r-card); background: var(--t-page-2); }
+body .mh-media-tile img { border-radius: calc(var(--t-r-card) * 0.7); }
+body .mh-tile-remove { background: var(--t-remove-bg); color: var(--t-remove-ink); }
+body .mh-tile-label { font-family: var(--t-ui); color: var(--t-muted); }
+body .mh-cover-badge { font-family: var(--t-ui); border-radius: var(--t-r-badge); background: var(--t-accent); color: var(--t-accent-ink); }
+
+/* ---- 查看器 ---- */
+body .mh-viewer-cover { border-radius: var(--t-r-card); }
+body .mh-viewer-meta { font-family: var(--t-ui); color: var(--t-muted); }
+body .mh-viewer-text { color: var(--t-ink); }
+body .mh-entry { border-left: var(--t-rule-w) solid var(--t-rule); }
+body .mh-entry-head { font-family: var(--t-ui); color: var(--t-muted); }
+body .mh-viewer-media img { border-radius: var(--t-r-card); }
+body .mh-audio-card { border-width: var(--t-rule-w); border-radius: var(--t-r-card); background: var(--t-page-2); }
+body .mh-lightbox-img { border-radius: var(--t-r-card); }
+
+/* ---- 地图标记（SVG 里，取不到 CSS 变量，所以 B 写死了同色；这里按主题覆盖） ---- */
+body .mh-marker-pin { fill: var(--t-pin); stroke: var(--t-pin-stroke); }
+body .mh-marker-dot { fill: var(--t-pin-dot); }
+
+/* ---- 轻提示 ---- */
+body .mh-toast { font-family: var(--t-ui); border-radius: var(--t-r-btn); background: var(--t-toast-bg); color: var(--t-toast-ink); }

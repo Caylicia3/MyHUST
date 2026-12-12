@@ -3,7 +3,7 @@
  *
  * 背景音乐
  * --------
- * 成品文件已烘焙头部 0.25 秒淡入与尾部 0.3 秒淡出（见 dev/audio-candidates/build_bgm.py），
+ * 成品文件已烘焙头部 0.25 秒淡入与尾部 0.3 秒淡出（见 音频预处理流程），
  * 且在「时长 - BGM_OVERLAP」处本曲已自然衰减到 -32 dB 以下。
  * 所以这里只做一件事：在那个时刻启动下一首。
  * 旧曲余音自然散去、新曲按自己的起拍进来，不做额外增益曲线，
@@ -27,7 +27,7 @@
 import { BGM_OVERLAP, BGM_TRACKS } from './tracklist.js';
 
 // public/ 下的资源一律走 base 前缀。base 为相对路径时按「当前文档」解析，
-// 所以非根目录的页面（dev/graft/…）需要自己传入 '../../' 之类的值。
+// 所以非根目录的页面（app/…）需要自己传入 '../../' 之类的值。
 const DEFAULT_BASE = import.meta.env.BASE_URL;
 
 const PREF_KEY = 'myhust:music';

@@ -203,6 +203,11 @@ export const ALBUM_CSS = String.raw`
 /* --------------------------------- 编辑器 -------------------------------- */
 
 .mh-field { margin: 0 0 18px; }
+.mh-editor-cover { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+.mh-editor-cover-image, .mh-editor-cover-empty { width:132px; height:132px; flex-shrink:0; border:1px solid #8885; border-radius:8px; background:#f4f1ea; }
+.mh-editor-cover-image { display:block; object-fit:contain; }
+.mh-editor-cover-empty { display:grid; place-items:center; }
+.mh-editor-cover-controls { flex:1; min-width:180px; }
 .mh-field > label {
   display: block;
   margin-bottom: 7px;

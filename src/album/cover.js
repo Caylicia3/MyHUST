@@ -33,7 +33,7 @@ function toBlob(canvas) {
   });
 }
 
-/** 把图片按 cover 方式画进 size×size 的画布并导出 Blob。 */
+/** 地标插画完整放入方形画布，留边后导出 Blob。 */
 async function drawCover(url, size = 320, focal = { x: 0.5, y: 0.5 }) {
   const image = await loadImage(url);
   const canvas = document.createElement('canvas');
@@ -42,7 +42,7 @@ async function drawCover(url, size = 320, focal = { x: 0.5, y: 0.5 }) {
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = '#f4efe4';
   ctx.fillRect(0, 0, size, size);
-  const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
+  const scale = Math.min((size - 24) / image.naturalWidth, (size - 24) / image.naturalHeight);
   const width = image.naturalWidth * scale;
   const height = image.naturalHeight * scale;
   const dx = (size - width) * focal.x;
